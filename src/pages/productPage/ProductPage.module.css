@@ -1,15 +1,15 @@
 :root{
   /* ========= פלטת צבעים חמה: זהב/חום ========= */
-  --gold-50:#fffaf0;
-  --gold-100:#fdf3df;
-  --gold-200:#f7e4bf;
-  --gold-300:#eaca8b;
-  --gold-400:#dbb460;
-  --gold-500:#c9993a;     /* Accent עיקרי */
-  --gold-600:#b8842b;
-  --gold-700:#9c6f22;
-  --cocoa-800:#3a2a1a;    /* טקסט כהה חם */
-  --ink:#1f1b16;
+  --gold-50:#f3ecdf;
+  --gold-100:#f3ecdf;
+  --gold-200:#e9dcc3;
+  --gold-300:#e9dcc3;
+  --gold-400:#a9884f;
+  --gold-500:#a9884f;     /* Accent עיקרי */
+  --gold-600:#a9884f;
+  --gold-700:#a9884f;
+  --cocoa-800:#8a6c38;    /* טקסט כהה חם */
+  --ink:#1a1814;
 
   /* ========= גדלי כרטיס ========= */
   --product-card-width:1300px;
@@ -30,10 +30,10 @@
   align-items:center;
   justify-content:flex-start;
   gap:18px;
-  font-family:"Heebo",sans-serif;
+  font-family: var(--sans);
   background:
     radial-gradient(1200px 600px at 90% -80px, var(--gold-50), transparent 60%),
-    radial-gradient(1000px 500px at -40% 120%, #f7f3eb, transparent 55%);
+    radial-gradient(1000px 500px at -40% 120%, #f8f5ef, transparent 55%);
 }
 
 /* מיכל התוכן המרכזי (החלק הלבן עם תוכן וגלריה) */
@@ -42,9 +42,9 @@
   flex-direction:row-reverse;
   gap:40px;
   background-color:#fff;
-  border-radius:20px;
+  border-radius:4px;
   padding:var(--product-card-pad);
-  box-shadow:0 8px 32px rgba(0,0,0,.08);
+  box-shadow:0 8px 32px rgba(26, 24, 20, 0.08);
   max-width:var(--product-card-width);
   width:100%;
 }
@@ -69,10 +69,10 @@
   background:
     linear-gradient(#fff,#fff) padding-box,                          /* מילוי */
     linear-gradient(135deg,var(--gold-200),var(--gold-500)) border-box;/* מסגרת */
-  border-radius:22px;
+  border-radius:4px;
   padding:var(--product-card-pad);
   margin:0 auto;
-  box-shadow:0 10px 34px rgba(0,0,0,.08);
+  box-shadow:0 10px 34px rgba(26, 24, 20, 0.08);
 }
 
 /* פריסה דו-עמודתית עם גלריה (ימין גלריה / שמאל פרטים) */
@@ -98,13 +98,13 @@
   width:100%;
   height:clamp(320px,36vw,460px);
   object-fit:contain;
-  border-radius:12px;
+  border-radius:4px;
   background:#fff;
-  box-shadow:0 6px 20px rgba(0,0,0,.08);
+  box-shadow:0 6px 20px rgba(26, 24, 20, 0.08);
   cursor:zoom-in;
   transition:transform .25s ease, box-shadow .25s ease;
 }
-.image:hover{ transform:scale(1.02); box-shadow:0 10px 28px rgba(0,0,0,.12); }
+.image:hover{ transform:scale(1.02); box-shadow:0 10px 28px rgba(26, 24, 20, 0.12); }
 
 .gallery{ text-align:center; }
 .controls{ margin-top:10px; }
@@ -112,8 +112,8 @@
 /* בקרים לגלריה (חיצים/אינדקס) */
 .imageControls{ display:flex; justify-content:center; align-items:center; gap:15px; margin-top:10px; }
 .imageButton{ background:#fffcfa; border:none; border-radius:50%; width:40px; height:40px; font-size:20px; font-weight:700; cursor:pointer; transition:background .3s ease, transform .2s ease; }
-.imageButton:hover{ background:#e2e2e2; transform:scale(1.06); }
-.imageIndex{ font-size:1rem; font-weight:500; color:#333; }
+.imageButton:hover{ background:#e6dfd3; transform:scale(1.06); }
+.imageIndex{ font-size:1rem; font-weight:500; color:#5b554c; }
 
 /* =====================================================================================
    טיפוגרפיה ואלמנטים טקסטואליים כלליים
@@ -124,15 +124,16 @@
   margin:0 0 8px;
   color:var(--cocoa-800);
   letter-spacing:.2px;
+  font-family: var(--serif);
 }
-.description{ font-size:1.02rem; margin-bottom:10px; color:#4a4a4a; }
-.price, .status{ font-weight:800; color:var(--cocoa-800); margin-bottom:10px; }
+.description{ font-size:1.02rem; margin-bottom:10px; color:#5b554c; }
+.price, .status{ font-weight: 600; color:var(--cocoa-800); margin-bottom:10px; }
 
 /* תגית מחיר מעודנת (בסיס – יוחלף בהמשך ע"י איחוד) */
 .priceText{
-  font-weight:800;
+  font-weight: 600;
   color:var(--gold-700);
-  border-radius:12px;
+  border-radius:4px;
   padding:10px 12px;
   display:inline-block;
 }
@@ -140,7 +141,7 @@
 /* קישור טקסטואלי דמוי קישור */
 .linkLikeButton{
   background:transparent; border:none; padding:0; margin:0; cursor:pointer;
-  font:inherit; color:#111; text-decoration:underline; line-height:1.8; display:inline;
+  font:inherit; color:#1a1814; text-decoration:underline; line-height:1.8; display:inline;
   transition:color 120ms ease-in-out, text-underline-offset .12s ease;
   text-underline-offset:2px;
 }
@@ -149,9 +150,9 @@
 
 /* ספירה לתחילת מכירה (בסיס – יוחלף בהמשך ע"י איחוד) */
 .countdown{
-  font-weight:800;
+  font-weight: 600;
   color:var(--gold-700);
-  border-radius:12px;
+  border-radius:4px;
   padding:10px 12px;
   display:inline-block;
 }
@@ -159,47 +160,47 @@
 /* הודעות/נוטיפיקציות טקסטואליות */
 .notice{
   background:#fff;
-  border:1px dashed #e7e5dd;
-  border-radius:12px;
+  border:1px dashed #e6dfd3;
+  border-radius:4px;
   padding:12px 14px;
-  color:#6b7280;
+  color:#8c857a;
 }
 .textNote{
   background:#ffffff;
-  border:1px solid #eadfcf;
-  border-radius:12px;
+  border:1px solid #e6dfd3;
+  border-radius:4px;
   padding:10px 12px;
-  color:#374151;
+  color:#3d4a5c;
 }
 
 /* תגי סטטוס קטנים */
 .inlineBadge{
   display:inline-flex; align-items:center; gap:6px; padding:2px 10px;
-  border-radius:999px; font-size:.82rem; font-weight:800; vertical-align:baseline;
-  background:#f8fafc; color:#334155; border:1px solid #e5e7eb;
+  border-radius:2px; font-size:.82rem; font-weight: 600; vertical-align:baseline;
+  background:#f8f5ef; color:#3d4a5c; border:1px solid #e6dfd3;
 }
 .inlineBadge--warn{ background:linear-gradient(180deg,var(--gold-100),var(--gold-50)); color:var(--gold-700); border-color:var(--gold-300); }
-.statusLiveText{ font-weight:900; color:#dc2626; letter-spacing:.2px; }
+.statusLiveText{ font-weight: 600; color:#9b2c2c; letter-spacing:.2px; }
 
 /* מעטפת טקסט/רוחב קריא */
 .textWrap{ max-width:70ch; width:100%; margin-inline:auto; }
-.sectionTitle{ margin:18px 0 10px; font-size:1.1rem; font-weight:800; line-height:1.25; color:var(--cocoa-800); }
-.details p, .description{ margin:8px 0 12px; line-height:1.7; color:#2b2b2b; word-break:break-word; }
+.sectionTitle{ margin:18px 0 10px; font-size:1.1rem; font-weight: 500; line-height:1.25; color:var(--cocoa-800); }
+.details p, .description{ margin:8px 0 12px; line-height:1.7; color:#1a1814; word-break:break-word; }
 .textList{ margin:8px 0 12px; padding-inline-start:1.25rem; }
 .textList li{ margin:4px 0; line-height:1.6; }
 .kvList{ display:grid; grid-template-columns:1fr 2fr; gap:8px 16px; margin:10px 0 12px; }
 .kvList dt{ font-weight:700; color:var(--cocoa-800); text-align:center; }
-.kvList dd{ margin:0; color:#334155; text-align:center; overflow-wrap:anywhere; }
-.sectionDivider{ height:1px; background:linear-gradient(to left,#f1f5f9,#e2e8f0,#f1f5f9); border:0; margin:12px 0; width:100%; }
-.subNote{ font-size:.92rem; color:#64748b; line-height:1.6; }
+.kvList dd{ margin:0; color:#3d4a5c; text-align:center; overflow-wrap:anywhere; }
+.sectionDivider{ height:1px; background:linear-gradient(to left,#f8f5ef,#e6dfd3,#f8f5ef); border:0; margin:12px 0; width:100%; }
+.subNote{ font-size:.92rem; color:#8c857a; line-height:1.6; }
 
 /* תיבת כתובת איסוף */
 .pickupBox{
-  background:#fcfaf8;
-  border:1px solid #f0ebe2;
-  border-radius:10px;
+  background:#f8f5ef;
+  border:1px solid #e6dfd3;
+  border-radius:3px;
   padding:10px 12px;
-  color:#000000;
+  color:#1a1814;
   text-align:center;
 }
 
@@ -218,8 +219,8 @@
     linear-gradient(#fff,#fff) padding-box,
     linear-gradient(135deg, var(--gold-100), transparent) border-box;
   border:1px solid transparent;
-  border-radius:16px;
-  box-shadow:0 6px 18px rgba(0,0,0,.06);
+  border-radius:4px;
+  box-shadow:0 6px 18px rgba(26, 24, 20, 0.06);
 
   /* פירוט מוצר טיפוסי ב-RTL וקומפקטי */
   text-align:right;
@@ -239,7 +240,7 @@
 
 /* קו דק ועדין בין שורות עיקריות (קומפקטי) */
 .infoSection > :is(.textNote, .statusText, p):not(:first-child){
-  border-top:1px solid rgba(0,0,0,.08);
+  border-top:1px solid rgba(26, 24, 20, 0.08);
   padding-top:6px;     /* ← היה 40px */
 }
 
@@ -258,7 +259,7 @@
 
 /* לא לצייר קו בין פסקאות רצופות? אפשר להשאיר דק */
 .infoSection p + p{
-  border-top:1px solid rgba(0,0,0,.08);
+  border-top:1px solid rgba(26, 24, 20, 0.08);
   margin-top:6px;
   padding-top:6px;
 }
@@ -275,7 +276,7 @@
   padding:0;               /* ללא ריווח “פיל” */
   border-radius:0;         /* ללא פינות מעוגלות */
   color:var(--gold-700);
-  font-weight:800;
+  font-weight: 600;
   line-height:1.45;
   text-align:center;
 }
@@ -302,7 +303,7 @@
   display:flex;
   justify-content:center;
   gap:12px;
-  border-top:1px solid rgba(0,0,0,.28);
+  border-top:1px solid rgba(26, 24, 20, 0.28);
   flex-wrap: wrap;            /* ← חדש */
 }
 /* אם היה קו ::before על הכפתור – מנטרלים כאן שלא יהיה כפול */
@@ -340,21 +341,21 @@
   appearance:none; border:none; cursor:pointer;
   width:100%; max-width:320px;
   padding:14px 20px;
-  border-radius:999px;
+  border-radius:2px;
   font-size:1.05rem;
   transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
 }
 
 /* הירשם/י למכירה – זהב אלגנטי */
 .bidButton{
-  background-color:#9e8859;
-  color:#fff; font-weight:900; letter-spacing:.2px;
-  box-shadow:0 8px 18px rgba(78, 71, 56, 0.25), inset 0 1px 0 rgba(255,255,255,.3);
+  background-color:#a9884f;
+  color:#fff; font-weight: 600; letter-spacing:.2px;
+  box-shadow:0 8px 18px rgba(91, 85, 76, 0.25), inset 0 1px 0 rgba(255,255,255,.3);
   position:relative; /* לקו ההפרדה כשלא מנוטרל ב-CTA */
 }
-.bidButton:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(83, 58, 9, 0.32); }
+.bidButton:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(138, 108, 56, 0.32); }
 .bidButton:active{ transform:translateY(0); }
-.bidButton:focus{ outline:none; box-shadow:0 0 0 3px rgba(201,153,58,.35); }
+.bidButton:focus{ outline:none; box-shadow:0 0 0 3px rgba(169, 136, 79, 0.35); }
 
 /* פס דק מעל הכפתור (אם לא ב-CTA) */
 .bidButton::before{
@@ -363,7 +364,7 @@
   left:0; right:0;
   top:-14px;
   width:100%; height:1px;
-  background:#000; opacity:.28;
+  background:#1a1814; opacity:.28;
   pointer-events:none;
 }
 /* כשיש כפתור ביטול לפניו – אל תצייר קו */
@@ -380,13 +381,13 @@
 /* הודעת הצלחה */
 /* Success banner – Green, matching the site's style */
 .success{
-  color: #09691e !important;                         /* ירוק כהה לקריאות */
-  border: 0.1px solid rgba(11, 77, 55, 0.45);   /* בורדר ירקרק רך */
-  box-shadow: 0 8px 18px rgba(5,150,105,.12), inset 0 1px 0 rgba(255,255,255,.35);
+  color: #3f6b4a !important;                         /* ירוק כהה לקריאות */
+  border: 0.1px solid rgba(63, 107, 74, 0.45);   /* בורדר ירקרק רך */
+  box-shadow: 0 8px 18px rgba(63, 107, 74, 0.12), inset 0 1px 0 rgba(255,255,255,.35);
   padding: 15px;
-  border-radius: 12px;
+  border-radius: 4px;
   margin-bottom: 15px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -395,57 +396,58 @@
 .idForm{
   margin-top:30px; 
   background-color:#fdfcfa; 
-  border:1px solid #e7dfd1;
-  border-radius:16px; 
-  padding:20px; box-shadow:0 4px 16px rgba(0,0,0,.05);
+  border:1px solid #e6dfd3;
+  border-radius:4px; 
+  padding:20px; box-shadow:0 4px 16px rgba(26, 24, 20, 0.05);
 }
-.idForm h3{ margin-bottom:15px; font-size:1.2rem; color:#000 }
-.idForm label{ display:block; margin-bottom:10px; font-weight:700; color:#333; }
+.idForm h3{ margin-bottom:15px; font-size:1.2rem; color:#1a1814;
+  font-family: var(--serif); }
+.idForm label{ display:block; margin-bottom:10px; font-weight:700; color:#5b554c; }
 .idForm input[type="text"], .idForm input[type="file"]{
   width:100%; padding:12px; margin-top:5px; margin-bottom:15px;
-  border:1px solid #d9cbb4; border-radius:12px; font-size:1rem; background:#fff;
+  border:1px solid #e6dfd3; border-radius:4px; font-size:1rem; background:#fff;
 }
 .idForm button{
   background:linear-gradient(180deg,var(--gold-400),var(--gold-600));
-  color:#fff; padding:12px; font-size:1rem; border:none; border-radius:999px; cursor:pointer;
-  transition:transform .15s ease, box-shadow .15s ease; width:100%; font-weight:800;
+  color:#fff; padding:12px; font-size:1rem; border:none; border-radius:2px; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease; width:100%; font-weight: 600;
 }
-.idForm button:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(201,153,58,.25); }
+.idForm button:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(169, 136, 79, 0.25); }
 
 /* =====================================================================================
    מודאלים (תמונה/כללי)
    ===================================================================================== */
-.modalOverlay{ position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,.6); display:flex; justify-content:center; align-items:center; z-index:999; }
-.modalImage{ max-width:90%; max-height:90%; border-radius:8px; box-shadow:0 0 15px rgba(0,0,0,.5); cursor:zoom-out; }
-.modalContent{ background:#fff; padding:30px; border-radius:16px; max-width:420px; width:90%; box-shadow:0 8px 30px rgba(0,0,0,.2); text-align:center; position:relative; }
-.cancel{ position:absolute; top:10px; right:14px; background:transparent; border:none; color:#444; font-size:1.2rem; cursor:pointer; padding:5px; }
-.cancel:hover{ color:#000; }
+.modalOverlay{ position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(26, 24, 20, 0.6); display:flex; justify-content:center; align-items:center; z-index:999; }
+.modalImage{ max-width:90%; max-height:90%; border-radius:3px; box-shadow:0 0 15px rgba(26, 24, 20, 0.5); cursor:zoom-out; }
+.modalContent{ background:#fff; padding:30px; border-radius:4px; max-width:420px; width:90%; box-shadow:0 8px 30px rgba(26, 24, 20, 0.2); text-align:center; position:relative; }
+.cancel{ position:absolute; top:10px; right:14px; background:transparent; border:none; color:#5b554c; font-size:1.2rem; cursor:pointer; padding:5px; }
+.cancel:hover{ color:#1a1814; }
 
 /* =====================================================================================
    OrderDetails – נשאר RTL ויישור ימין
    ===================================================================================== */
 .orderCard{
-  margin-top:14px; background:#fff; border:1px solid #e2e8f0; border-radius:14px;
-  padding:16px 18px; box-shadow:0 6px 18px rgba(0,0,0,.04); direction:rtl; text-align:right;
+  margin-top:14px; background:#fff; border:1px solid #e6dfd3; border-radius:4px;
+  padding:16px 18px; box-shadow:0 6px 18px rgba(26, 24, 20, 0.04); direction:rtl; text-align:right;
 }
-.orderTitle{ margin:0 0 12px; font-size:1.12rem; font-weight:700; text-align:right; }
-.orderRow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid #f1f5f9; text-align:right; }
+.orderTitle{ margin:0 0 12px; font-size:1.12rem; font-weight: 500; text-align:right; }
+.orderRow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid #f8f5ef; text-align:right; }
 .orderRow:last-child{ border-bottom:0; }
-.orderLabel{ font-weight:700; color:#0f172a; margin-inline-start:0; min-width:140px; }
-.orderRow span{ text-align:right; color:#334155; }
-.badge{ display:inline-flex; align-items:center; gap:8px; padding:4px 10px; border-radius:999px; font-size:.85rem; font-weight:600; }
-.toneGreen{ background:#ecfdf5; color:#047857; }
-.toneAmber{ background:#fffbeb; color:#b45309; }
+.orderLabel{ font-weight:700; color:#1a1814; margin-inline-start:0; min-width:140px; }
+.orderRow span{ text-align:right; color:#3d4a5c; }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:4px 10px; border-radius:2px; font-size:.85rem; font-weight:600; }
+.toneGreen{ background:#eef3ec; color:#3f6b4a; }
+.toneAmber{ background:#f3ecdf; color:#a9884f; }
 
 /* =====================================================================================
    Admin Panel
    ===================================================================================== */
 .adminPanel{
-  border:1px solid #efe6d6; padding:16px; border-radius:16px; margin-bottom:16px;
+  border:1px solid #e6dfd3; padding:16px; border-radius:4px; margin-bottom:16px;
   direction:rtl; background:#fff; width:100%; margin-inline:auto;
-  box-shadow:0 6px 16px rgba(0,0,0,.05);
+  box-shadow:0 6px 16px rgba(26, 24, 20, 0.05);
 }
-.adminPanelTitle{ margin-top:0; margin-bottom:8px; font-weight:800; text-align:center; color:var(--cocoa-800); }
+.adminPanelTitle{ margin-top:0; margin-bottom:8px; font-weight: 500; text-align:center; color:var(--cocoa-800); }
 .adminItemFull{ grid-column:1/-1; }
 
 .adminGrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
@@ -454,11 +456,11 @@
 @media (min-width:1500px){ .adminGrid{ grid-template-columns:repeat(4,1fr); } }
 
 .userRow{ display:flex; align-items:flex-start; gap:8px; flex-wrap:wrap; }
-.smallBtn{ font-size:12px; padding:4px 8px; border-radius:8px; border:1px solid #d0b991; background:#fff8ea; cursor:pointer; line-height:1.4; }
-.smallBtn:hover{ background:#fff2d6; }
-.userDetailsBox{ border:1px solid #e7ebf0; border-radius:12px; padding:12px; flex:0 1 900px; background:#fafbfc; min-width:320px; max-width:100%; }
+.smallBtn{ font-size:12px; padding:4px 8px; border-radius:3px; border:1px solid #a9884f; background:#f3ecdf; cursor:pointer; line-height:1.4; }
+.smallBtn:hover{ background:#f3ecdf; }
+.userDetailsBox{ border:1px solid #e6dfd3; border-radius:4px; padding:12px; flex:0 1 900px; background:#f8f5ef; min-width:320px; max-width:100%; }
 .ticketsBox{ margin-top:16px; }
-.errorText{ color:crimson; margin-top:8px; }
+.errorText{ color:#9b2c2c; margin-top:8px; }
 
 /* =====================================================================================
    “דירוג מוכר” (רק אם יתווסף class="sellerRating" בקומפוננטה)
@@ -471,7 +473,7 @@
   gap:8px;
   margin:10px auto;         /* מרכז את הקופסה עצמה */
   padding:10px 12px;
-  border-radius:999px;
+  border-radius:2px;
   direction:rtl;
   width:fit-content;        /* שומר על רוחב קומפקטי סביב הטקסט/כוכבים */
 }
@@ -496,12 +498,12 @@
   margin: 15px auto 0;
   padding: 10px 20px;
   font-size: 1rem;
-  border-radius: 25px;
+  border-radius: 4px;
   color: rgb(255, 255, 255);
   border: 10px;
   cursor: pointer;
   transition: transform 0.2s;
-  background-color:#9e8859; 
+  background-color:#a9884f; 
   margin-bottom: auto;
 }
 

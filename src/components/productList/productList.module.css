@@ -1,72 +1,87 @@
+/* רשת מוצרים + מצב ריק + מעבר עמודים */
+
 .container {
- 
-  min-height: 100vh;
-  padding: 60px 0;
+  min-height: 40vh;
+  padding: 36px 0 80px;
   display: flex;
   justify-content: center;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
 }
 
 .productsWrapper {
-  width: 80%;
-  max-width: 1400px;
-  padding: 0 20px;
-  direction: rtl; /* תמיכה בעברית */
+  width: 100%;
+  max-width: 1280px;
+  direction: rtl;
 }
-
 
 .productsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 30px;
-  justify-content: flex-start; /* כדי שיישור יהיה לימין */
-  direction: rtl; /* תמיכה בכיווניות עברית */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px;
+  direction: rtl;
 }
 
-
-.empty {  
+/* מצב ריק – הודעה אלגנטית במקום תיבה ורודה */
+.empty {
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 48px 24px;
   text-align: center;
-  font-size: 1.3rem;
-  color: #525151;
-  margin-top: 2px;
-  font-weight: bold;
-  background-color: #faf2f1;
-  border: 1px solid #f5c6cb;
-  padding: 20px;
-  border-radius: 16px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  position: relative;
+}
+
+.empty::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: var(--gold);
 }
 
 .countInfo {
   text-align: right;
-  font-size: 1.1rem;
-  color: #444;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
   margin-bottom: 20px;
-  font-weight: 500;
 }
 
+/* מעבר עמודים */
 .pagination {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
-  gap: 10px;
+  margin-top: 48px;
+  gap: 6px;
 }
 
 .pageButton {
-  background-color: transparent;
-  border: none;
-  color: #333;
-  font-size: 1.1rem;
-  padding: 6px 12px;
-  border-radius: 8px;
+  min-width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .pageButton:hover {
-  background-color: #f0f0f0;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
-.activePage {
-  background-color: #333;
-  color: #fff;
+.activePage,
+.activePage:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
 }

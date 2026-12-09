@@ -1,20 +1,20 @@
 /* --- Theme tokens (זהים ל-Shipment Form) --- */
 :root {
-  --bg: #c00b0b;
+  --bg: #9b2c2c;
   --card: #ffffff;
-  --text: #111111;
-  --muted: #6b7280;
-  --border: #ebe9e5;
-  --primary: #000000;
+  --text: #1a1814;
+  --muted: #8c857a;
+  --border: #e6dfd3;
+  --primary: #1a1814;
   --primary-contrast: #ffffff;
-  --accent: #312a16;
-  --accent-700: #3a3319;
-  --accent-800: #322d1b;
-  --focus: #6b5d2f33;
-  --shadow: 0 8px 24px rgba(0,0,0,.08);
-  --radius-xl: 18px;
-  --radius-lg: 12px;
-  --radius-md: 10px;
+  --accent: #8a6c38;
+  --accent-700: #8a6c38;
+  --accent-800: #8a6c38;
+  --focus: rgba(138, 108, 56, 0.2);
+  --shadow: 0 8px 24px rgba(26, 24, 20, 0.08);
+  --radius-xl: 4px;
+  --radius-lg: 4px;
+  --radius-md: 3px;
 }
 
 /* --- Page wrapper --- */
@@ -25,7 +25,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  font-family: "Heebo", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   direction: rtl;
   color: var(--text);
 }
@@ -46,7 +46,8 @@
   font-size: clamp(1.4rem, 2.4vw, 1.8rem);
   margin: 0 0 6px 0;
   color: var(--text);
-  font-weight: 800;
+  font-weight: 500;
+  font-family: var(--serif);
 }
 
 .bsSubtitle {
@@ -71,7 +72,7 @@
 .bsGroup label {
   font-weight: 700;
   font-size: .95rem;
-  color: #333;
+  color: #5b554c;
 }
 
 /* --- Inputs & selects --- */
@@ -81,7 +82,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   font-size: 1rem;
-  background: #fcfbfa;             /* 🤎 לבן-זהוב עדין */
+  background: #f8f5ef;             /* 🤎 לבן-זהוב עדין */
   transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
   color: var(--text);
 }
@@ -89,12 +90,12 @@
 .bsInput:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(107, 93, 47, 0.25);
+  box-shadow: 0 0 0 4px rgba(138, 108, 56, 0.25);
   background: #fffdf8;
 }
 
 .bsInput::placeholder {
-  color: #9ca3af;
+  color: #8c857a;
 }
 
 
@@ -124,12 +125,12 @@
 
 /* --- Error styles --- */
 .bsError {
-  border-color: #533615 !important;
-  box-shadow: 0 0 0 2px rgba(131, 65, 63, 0.22) !important;
+  border-color: #8a6c38 !important;
+  box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.22) !important;
 }
 
 .bsFieldError {
-  color: #ef4444;
+  color: #e8c9c9;
   font-size: .9rem;
   margin-top: 4px;
   line-height: 1.2;
@@ -138,10 +139,10 @@
 /* --- Primary button --- */
 .bsPrimaryBtn {
   grid-column: 1 / -1;
-  background-color: #69614e;
+  background-color: #5b554c;
   color: var(--primary-contrast);
   border: none;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 12px 18px;
   font-size: 1rem;
   font-weight: 700;

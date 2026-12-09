@@ -4,16 +4,16 @@
 
 /* משתני ערכת צבעים — שימוש בערכי ברירת מחדל אם לא הוגדרו בגלובל */
 :root {
-  --bg: var(--bg, #f7f7f7);
+  --bg: var(--bg, #f8f5ef);
   --card: var(--card, #ffffff);
-  --text: var(--text, #111111);
-  --muted: var(--muted, #6b7280);
-  --border: var(--border, #e5e7eb);
-  --primary: var(--primary, #000000);
+  --text: var(--text, #1a1814);
+  --muted: var(--muted, #8c857a);
+  --border: var(--border, #e6dfd3);
+  --primary: var(--primary, #1a1814);
   --primary-contrast: var(--primary-contrast, #ffffff);
-  --accent: var(--accent, #bda274);
-  --shadow: var(--shadow, 0 12px 30px rgba(0,0,0,.18));
-  --radius-lg: var(--radius-lg, 20px);
+  --accent: var(--accent, #a9884f);
+  --shadow: var(--shadow, 0 12px 30px rgba(26, 24, 20, 0.18));
+  --radius-lg: var(--radius-lg, 4px);
 }
 
 /* שכבת רקע מטושטשת */
@@ -22,7 +22,7 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(10, 10, 10, 0.45);
+  background-color: rgba(26, 24, 20, 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -52,11 +52,12 @@
   font-size: 1.6rem;
   line-height: 1.2;
   margin: 6px auto 16px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
   letter-spacing: 0.2px;
   text-align: center;
   max-width: 90%;
+  font-family: var(--serif);
 }
 
 /* טקסט/תוכן – ממורכז, אך שומר RTL */
@@ -67,7 +68,7 @@
   justify-content: center;
   gap: 12px;
   font-size: 1.05rem;
-  color: #222;
+  color: #1a1814;
   margin: 0 auto 22px;
   line-height: 1.6;
   text-align: center;    /* מרכז טקסט */
@@ -87,7 +88,7 @@
   width: 100%;
   padding: 10px 12px;
   font-size: 1rem;
-  border-radius: 10px;
+  border-radius: 3px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: blur(6px);
@@ -109,25 +110,25 @@
 .modalButton {
   position: relative;
   padding: 12px 20px;
-  border-radius: 28px;
+  border-radius: 4px;
   font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
 
   /* זכוכית בהירה + טקסט כהה */
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(26, 24, 20, 0.15);
   background: radial-gradient(
     120% 120% at 50% 0%,
     rgba(255, 255, 255, 0.95) 0%,
-    rgba(245, 245, 245, 0.90) 60%,
-    rgba(235, 235, 235, 0.85) 100%
+    rgba(248, 245, 239, 0.9) 60%,
+    rgba(230, 223, 211, 0.85) 100%
   );
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: #111111;
+  color: #1a1814;
 
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.08),
+    0 6px 18px rgba(26, 24, 20, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
   transition: transform .12s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
@@ -139,10 +140,10 @@
   background: radial-gradient(
     120% 120% at 50% 0%,
     rgba(255, 255, 255, 1) 0%,
-    rgba(240, 240, 240, 0.96) 70%
+    rgba(248, 245, 239, 0.96) 70%
   );
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.12),
+    0 8px 22px rgba(26, 24, 20, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
@@ -152,10 +153,10 @@
 
 .modalButton:focus-visible {
   box-shadow:
-    0 0 0 3px rgba(189,162,116,.35),
-    0 6px 18px rgba(0,0,0,.08),
+    0 0 0 3px rgba(169, 136, 79, 0.35),
+    0 6px 18px rgba(26, 24, 20, 0.08),
     inset 0 1px 0 rgba(255,255,255,.75);
-  border-radius: 28px;
+  border-radius: 4px;
 }
 
 /* כל הוריאנטים – אותו סגנון בדיוק */
@@ -164,8 +165,8 @@
 .modalExtra,
 .modalSkip {
   background: inherit;   /* כולם אותו רקע זכוכית */
-  color: #111111;        /* אותו טקסט כהה */
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #1a1814;        /* אותו טקסט כהה */
+  border: 1px solid rgba(26, 24, 20, 0.15);
 }
 
 /* כפתור סגירה */
@@ -176,7 +177,7 @@
   background: none;
   border: none;
   font-size: 26px;
-  color: #6b7280;
+  color: #8c857a;
   cursor: pointer;
   line-height: 1;
   width: 32px;
@@ -186,7 +187,7 @@
   border-radius: 50%;
 }
 .modalClose:hover {
-  color: #a73d3d;
+  color: #9b2c2c;
   transform: scale(1.12);
   background: rgba(255,255,255,0.55);
   -webkit-backdrop-filter: blur(6px);

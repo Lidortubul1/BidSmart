@@ -1,26 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap");
-
 /* ===== בסיס/משתנים ===== */
 :root{
   --au-card:#fff;
-  --au-text:#0f172a;
-  --au-muted:#56637a;
-  --au-border:#e2e8f0;
-  --au-shadow-lg:0 12px 40px rgba(16,24,40,.12);
-  --au-shadow-md:0 6px 18px rgba(2,32,71,.08);
-  --au-ring:0 0 0 4px rgba(95,90,76,.18);
-  --au-radius-xl:22px;
-  --au-radius-lg:16px;
-  --au-radius-md:12px;
+  --au-text:#1a1814;
+  --au-muted:#5b554c;
+  --au-border:#e6dfd3;
+  --au-shadow-lg:0 12px 40px rgba(26, 24, 20, 0.12);
+  --au-shadow-md:0 6px 18px rgba(26, 24, 20, 0.08);
+  --au-ring:0 0 0 4px rgba(91, 85, 76, 0.18);
+  --au-radius-xl:4px;
+  --au-radius-lg:4px;
+  --au-radius-md:4px;
   --au-mono:ui-monospace,Menlo,Consolas,"Courier New",monospace;
 }
 
 /* ===== רקע עמוד כמו הקטגוריות ===== */
 .adminUsersPage{
   direction:rtl;
-  background:linear-gradient(145deg,#f0efee,#ffffff);
+  background:linear-gradient(145deg,#e6dfd3,#ffffff);
   background-attachment:fixed;
-  font-family:"Heebo",sans-serif;
+  font-family: var(--sans);
   color:var(--au-text);
   min-height:100vh;
   display:flex;
@@ -35,15 +33,16 @@
 .adminUsersHero::before,.adminUsersHero::after{
   content:""; position:absolute; border-radius:50%; filter:blur(70px); opacity:.28; z-index:0; pointer-events:none;
 }
-.adminUsersHero::before{ width:300px;height:300px;background:#9e9b7f; top:-100px; right:-100px; }
-.adminUsersHero::after{  width:420px;height:420px;background:#9e9b7f; bottom:-160px; left:-160px; }
+.adminUsersHero::before{ width:300px;height:300px;background:#d9c7a3; top:-100px; right:-100px; }
+.adminUsersHero::after{  width:420px;height:420px;background:#d9c7a3; bottom:-160px; left:-160px; }
 
 .adminUsersHeroText{
   max-width:760px; background:rgba(255,255,255,.65); backdrop-filter:blur(10px);
   padding:36px 28px; border-radius:var(--au-radius-xl); box-shadow:var(--au-shadow-lg);
   position:relative; z-index:1; margin-inline:auto;
 }
-.adminUsersHeroText h1{ font-size:clamp(1.8rem,1.2rem + 1.8vw,2.4rem); margin:0 0 10px; line-height:1.25; }
+.adminUsersHeroText h1{ font-size:clamp(1.8rem,1.2rem + 1.8vw,2.4rem); margin:0 0 10px; line-height:1.25;
+  font-family: var(--serif); }
 .adminUsersSubText{ font-size:1.05rem; color:var(--au-muted); margin:0; }
 
 /* ===== אזור התוכן כמו בקטגוריות ===== */
@@ -61,7 +60,8 @@
 .adminUsersHeaderText{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center;
 }
-.adminUsersTitle{ margin:0; font-size:1.32rem; font-weight:600; letter-spacing:.2px; color:var(--au-text); }
+.adminUsersTitle{ margin:0; font-size:1.32rem; font-weight: 500; letter-spacing:.2px; color:var(--au-text);
+  font-family: var(--serif); }
 .adminUsersSubtitle{ margin:0; color:var(--au-muted); font-size:.98rem; }
 
 /* ===== מסננים (גלולה/גרדיאנט כמו אצלך) ===== */
@@ -71,9 +71,9 @@
 }
 
 .adminUsersInput,.adminUsersSelect{
-  height:44px; padding:10px 14px; border-radius:999px;
+  height:44px; padding:10px 14px; border-radius:2px;
   border:1px solid var(--au-border);
-  background:linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);
+  background:linear-gradient(180deg,#ffffff 0%,#f8f5ef 100%);
   box-shadow:var(--au-shadow-md);
   color:var(--au-text); outline:none;
   transition:transform .06s, box-shadow .2s, border-color .2s;
@@ -82,8 +82,8 @@
 .adminUsersInput:hover,.adminUsersInput:focus,
 .adminUsersSelect:hover,.adminUsersSelect:focus{
   transform:translateY(-1px);
-  border-color:#bcd7ff;
-  box-shadow:0 10px 26px rgba(2,32,71,.12), var(--au-ring);
+  border-color:#e6dfd3;
+  box-shadow:0 10px 26px rgba(26, 24, 20, 0.12), var(--au-ring);
 }
 
 /* ===== מצבים ===== */
@@ -92,8 +92,8 @@
   background:#fff; border:1px dashed var(--au-border); border-radius:var(--au-radius-md);
 }
 .adminUsersError{
-  padding:12px 14px; color:#7f1d1d;
-  background:linear-gradient(180deg,#ffeaea,#fff7f7); border:1px solid #fecaca; border-radius:var(--au-radius-md);
+  padding:12px 14px; color:#9b2c2c;
+  background:linear-gradient(180deg,#f8ecec,#f8ecec); border:1px solid #f8ecec; border-radius:var(--au-radius-md);
 }
 
 /* ===== טבלה חדה ורספונסיבית ===== */
@@ -106,8 +106,8 @@
 }
 .adminUsersTable thead th{
   position:sticky; top:0; z-index:2;
-  background:linear-gradient(180deg,#ffffff,#f7fbff);
-  color:#0b1627; font-weight:700; letter-spacing:.2px;
+  background:linear-gradient(180deg,#ffffff,#f8f5ef);
+  color:#1a1814; font-weight:700; letter-spacing:.2px;
   padding:14px 12px; text-align:start; border-bottom:2px solid var(--au-border);
 }
 .adminUsersTable tbody td{
@@ -116,13 +116,13 @@
 .adminUsersTable tbody tr:nth-child(even):not(.adminUsersDetailsRow){ background:#fbfdff; }
 
 .adminUsersRow{ cursor:pointer; transition:background .15s, transform .06s, filter .15s; }
-.adminUsersRow:hover{ background:#f2f7ff; filter:saturate(1.02); }
+.adminUsersRow:hover{ background:#f8f5ef; filter:saturate(1.02); }
 
 /* טיפוגרפיה “מספרית” לעמודות מסוימות */
 .adminUsersTable tbody tr > td:first-child,
 .adminUsersTable tbody tr > td:nth-child(4),
 .adminUsersTable tbody tr > td:nth-child(5){
-  font-family:var(--au-mono); letter-spacing:.2px; color:#1f2937;
+  font-family:var(--au-mono); letter-spacing:.2px; color:#1a1814;
 }
 
 /* ===== שורת פרטים מתחת לרשומה ===== */
@@ -139,7 +139,7 @@
 .adminUsersDetailsHeader{
   display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;
 }
-.adminUsersTitleSm{ margin:0; font-size:1.06rem; font-weight:600; letter-spacing:.2px; color:var(--au-text); }
+.adminUsersTitleSm{ margin:0; font-size:1.06rem; font-weight: 500; letter-spacing:.2px; color:var(--au-text); }
 
 .adminUsersGrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
 
@@ -151,7 +151,7 @@
 
 .adminUsersField{
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
-  padding:6px 0; border-bottom:1px dashed #eef2f6;
+  padding:6px 0; border-bottom:1px dashed #f8f5ef;
 }
 .adminUsersField:last-child{ border-bottom:0; }
 .adminUsersField span{ color:var(--au-muted); }
@@ -159,24 +159,24 @@
 
 /* ===== תגיות סטטוס ===== */
 .adminUsersBadge{
-  display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:2px;
   border:1px solid var(--au-border); font-weight:600; font-size:.85rem; white-space:nowrap;
-  background:#f8fafc; color:var(--au-text);
+  background:#f8f5ef; color:var(--au-text);
 }
-.adminUsersBadgeActive{ background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
-.adminUsersBadgeBlocked{ background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+.adminUsersBadgeActive{ background:#eef3ec; color:#3f6b4a; border-color:#cddccf; }
+.adminUsersBadgeBlocked{ background:#f8ecec; color:#9b2c2c; border-color:#f8ecec; }
 
 /* ===== כפתורים ===== */
 .adminUsersBtn, .adminUsersActionBtn{
-  padding:9px 14px; border-radius:999px; border:1px solid var(--au-border); background:#fff; color:var(--au-text);
+  padding:9px 14px; border-radius:2px; border:1px solid var(--au-border); background:#fff; color:var(--au-text);
   cursor:pointer; font-weight:600; letter-spacing:.25px;
   transition:transform .06s, box-shadow .15s, border-color .15s;
 }
 .adminUsersBtn:hover, .adminUsersActionBtn:hover{
-  border-color:#1a89ff; box-shadow:var(--au-ring); transform:translateY(-1px);
+  border-color:#8a6c38; box-shadow:var(--au-ring); transform:translateY(-1px);
 }
-.adminUsersActionDanger{ color:#ef4444; }
-.adminUsersActionOk{ color:#0f5132; }
+.adminUsersActionDanger{ color:#e8c9c9; }
+.adminUsersActionOk{ color:#3f6b4a; }
 .adminUsersActionBtn:disabled{ opacity:.6; transform:none; box-shadow:none; cursor:default; }
 
 /* ===== רספונסיבי ===== */

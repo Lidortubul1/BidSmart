@@ -4,8 +4,8 @@
   justify-content: center;
   align-items: center;
   padding: 60px 20px;
-  font-family: "Heebo", sans-serif;
-  background: linear-gradient(135deg, #f8f8f8, #ffffff);
+  font-family: var(--sans);
+  background: linear-gradient(135deg, #f8f5ef, #ffffff);
   position: relative;
   overflow: hidden;
 }
@@ -24,7 +24,7 @@
 .container::before {
   width: 300px;
   height: 300px;
-  background: #ffcc80; /* צבע כתום בהיר */
+  background: #e9dcc3; /* צבע כתום בהיר */
   top: -120px;
   right: -100px;
 }
@@ -32,7 +32,7 @@
 .container::after {
   width: 350px;
   height: 350px;
-  background: #b3e5fc; /* צבע תכלת בהיר */
+  background: #e6dfd3; /* צבע תכלת בהיר */
   bottom: -130px;
   left: -120px;
 }
@@ -47,8 +47,8 @@
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
   padding: 40px 30px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(26, 24, 20, 0.15);
   max-width: 420px;
   width: 100%;
   z-index: 1;
@@ -65,14 +65,14 @@
 input {
   padding: 12px;
   font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid #e6dfd3;
+  border-radius: 3px;
   transition: border-color 0.3s;
 }
 
 input:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: #8a6c38;
 }
 
 /* button {
@@ -113,7 +113,7 @@ body, html {
 @media (max-width: 600px) {
   .formContainer {
     padding: 30px 20px;
-    border-radius: 12px;
+    border-radius: 4px;
   }
 
   button {

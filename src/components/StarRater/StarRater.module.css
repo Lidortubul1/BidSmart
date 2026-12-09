@@ -14,12 +14,12 @@
   cursor: pointer;
   font: inherit;              /* אין שינוי פונט לא צפוי */
   padding: 0;                 /* אין ריווח פנימי של כפתור דפדפן */
-  color: #c5c5c5;             /* כוכב “כבוי” */
+  color: #e6dfd3;             /* כוכב “כבוי” */
   transition: transform .1s ease, color .15s ease;
 }
 
 .starBtn[data-filled="true"] {
-  color: #f5b301;             /* כוכב “דולק” */
+  color: #a9884f;             /* כוכב “דולק” */
 }
 
 .starBtn:hover {

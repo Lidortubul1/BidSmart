@@ -3,8 +3,6 @@
    מתיישר לטוקנים הגלובליים שסיפקת (:root --accent, --border, --card, וכו’)
    ========================================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap");
-
 /* אם הטוקנים הגלובליים לא נטענים באפליקציה, אפשר להסיר תגובות על ה־:root הזה,
    אבל מומלץ להשאיר ולהסתמך על ה־:root הראשי של האתר כפי שנתת. */
 
@@ -32,11 +30,11 @@
 .pfPage {
   direction: rtl;
   min-height: 100%;
-  font-family: "Heebo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: var(--sans);
   color: var(--text);
   padding: clamp(30px, 3vw, 32px);
   padding-top: max(90px, calc(env(safe-area-inset-top) + 32px));
-   background: linear-gradient(145deg, #f0efee, #ffffff);
+   background: linear-gradient(145deg, #e6dfd3, #ffffff);
 
 }
 
@@ -59,11 +57,11 @@
 }
 
 .pfBox {
-  background: #fbfbfb;
+  background: #f8f5ef;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.05);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -78,31 +76,31 @@
   padding: 10px 12px;
   border: 1px dashed var(--border);
   border-radius: var(--radius-md);
-  background: #fbfbfb;
+  background: #f8f5ef;
 }
 
 .pfProfileImage {
   width: 160px;
   height: 160px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.06);
 }
 
 .pfIdImage {
   width: 180px;
   height: auto;
-  border-radius: 10px;
+  border-radius: 3px;
   border: 1px solid var(--border);
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.06);
 }
 
 .pfMuted { color: var(--muted); font-size: .92rem; }
 
 /* =============== טופס פרטים =============== */
 .pfForm {
-  background: #fbfbfb;
+  background: #f8f5ef;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -111,7 +109,7 @@
 
 .pfTitle {
   margin: 0 0 12px;
-  font-weight: 800;
+  font-weight: 500;
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   letter-spacing: .2px;
   color: var(--text);
@@ -120,11 +118,12 @@
 
 .Title{
    margin: 10px 10px 30px;
-  font-weight: 1000;
+  font-weight: 500;
   font-size: 30px;
   letter-spacing: .2px;
   color: var(--text);
   text-align: center;
+   font-family: var(--serif);
 }
 .pfColumns {
   display: grid;
@@ -148,24 +147,24 @@
   padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: #f7f7f5;                /* לבן-זהוב עדין */
+  background: #f8f5ef;                /* לבן-זהוב עדין */
   color: var(--text);
   outline: none;
   transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .06s ease;
 }
 
-.pfInput::placeholder { color: #9ca3af; }
+.pfInput::placeholder { color: #8c857a; }
 .pfInput:focus,
 .pfSelect:focus {
   border-color: var(--accent);         /* מסגרת זהב */
-  box-shadow: 0 0 0 4px rgba(107, 93, 47, 0.25); /* היילייט זהוב */
+  box-shadow: 0 0 0 4px rgba(138, 108, 56, 0.25); /* היילייט זהוב */
   background: #fffdf8;
   transform: translateY(-1px);
 }
 
 /* מצבי קריאה בלבד – לא ניתן לערוך */
 .pfReadOnly {
-  background: #f5f5f5 !important;
+  background: #f8f5ef !important;
   color: var(--muted) !important;
   cursor: not-allowed !important;
 }
@@ -175,8 +174,8 @@
 
 /* שגיאה */
 .pfError {
-  border-color: #533615 !important; /* בורדו-זהוב עמוק */
-  box-shadow: 0 0 0 2px rgba(131, 65, 63, 0.25) !important;
+  border-color: #8a6c38 !important; /* בורדו-זהוב עמוק */
+  box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.25) !important;
 }
 
 /* =============== טלפון: פריפיקס + מספר =============== */
@@ -193,9 +192,9 @@
 /* =============== כפתורים =============== */
 .pfPrimaryBtn {
   padding: 12px 18px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: none;
-  background-color: #69614e;          /* חום-זהוב כהה */
+  background-color: #5b554c;          /* חום-זהוב כהה */
   color: var(--primary-contrast);
   font-weight: 700;
   cursor: pointer;
@@ -203,7 +202,7 @@
 }
 .pfPrimaryBtn:hover {
   background-color: var(--accent-700);
-  box-shadow: 0 4px 16px rgba(0,0,0,.10);
+  box-shadow: 0 4px 16px rgba(26, 24, 20, 0.1);
 }
 .pfPrimaryBtn:active { transform: translateY(1px); }
 .pfPrimaryBtn:disabled { opacity: .6; cursor: not-allowed; }
@@ -211,7 +210,7 @@
 .pfGhostBtn {
   align-self: start;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--text);

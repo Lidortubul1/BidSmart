@@ -12,15 +12,16 @@
 .register-title {
   font-size: 1.8rem;
   margin-bottom: 10px;
-  color: #222;
-  font-weight: 600;
+  color: #1a1814;
+  font-weight: 500;
+  font-family: var(--serif);
 }
 
 /* אינפוטים */
 .register-input {
   padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
+  border: 1px solid #e6dfd3;
+  border-radius: 3px;
   font-size: 1rem;
   transition: border-color 0.3s;
   width: 100%;
@@ -28,16 +29,16 @@
 
 .register-input:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: #8a6c38;
 }
 
 /* כפתור */
 .register-button {
-  background-color: rgb(0, 0, 0) !important;
+  background-color: #1a1814 !important;
   color: #fff;
   padding: 12px;
   border: none;
-  border-radius: 30px;
+  border-radius: 4px;
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -45,7 +46,7 @@
 }
 
 .register-button:hover {
-  background-color: #333;
+  background-color: #5b554c;
 }
 
 /* אנימציה */
@@ -63,13 +64,13 @@
 /* אופציונלי: הודעות טקסט מתחת לשדות (אם תרצה להציג במקום מודאל) */
 .register-hint {
   font-size: 0.9rem;
-  color: #666;
+  color: #5b554c;
   text-align: right;
 }
 
 .register-error {
   font-size: 0.95rem;
-  color: #d93025;
+  color: #9b2c2c;
   text-align: right;
   margin-top: -6px;
 }

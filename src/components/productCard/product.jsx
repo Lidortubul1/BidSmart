@@ -19,9 +19,16 @@ export default function Product({ product, showDescription = true }) {
     hour: "2-digit",
     minute: "2-digit",
   });
+
+  // מחיר בפורמט ישראלי (4500 → 4,500)
+  const priceNum = Number(product.price);
+  const priceText = Number.isFinite(priceNum)
+    ? priceNum.toLocaleString("he-IL")
+    : product.price;
+
   return (
     <Link to={`/product/${product.product_id}`} className={styles.link}>
-      <div className={styles.productCard}>
+      <article className={styles.productCard}>
         <div className={styles.imageWrapper}>
           <img
             src={firstImage}
@@ -30,13 +37,26 @@ export default function Product({ product, showDescription = true }) {
           />
         </div>
 
-        <h3>{product.product_name}</h3>
-        <p>מחיר פתיחה: ₪{product.price}</p>
-        <p>ניתן להירשם עד התאריך: {dateOnly}</p>
-        <p>בשעה: {timeOnly}</p>
+        <div className={styles.body}>
+          <h3 className={styles.title}>{product.product_name}</h3>
 
-        {showDescription && <p>{product.description}</p>}
-      </div>
+          <div className={styles.priceRow}>
+            <span className={styles.priceLabel}>מחיר פתיחה</span>
+            <span className={styles.price}>₪{priceText}</span>
+          </div>
+
+          <div className={styles.meta}>
+            <span>ניתן להירשם עד</span>
+            <span className={styles.metaDate}>
+              {dateOnly} · {timeOnly}
+            </span>
+          </div>
+
+          {showDescription && (
+            <p className={styles.description}>{product.description}</p>
+          )}
+        </div>
+      </article>
     </Link>
   );
 }

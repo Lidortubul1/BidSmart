@@ -1,24 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap");
-
 /* ===== בסיס/משתנים ===== */
 :root {
   --card: #ffffff;
-  --text: #0f172a;
-  --muted: #56637a;
-  --border: #e2e8f0;
-  --shadow-lg: 0 12px 40px rgba(16, 24, 40, 0.12);
-  --shadow-md: 0 6px 18px rgba(2, 32, 71, 0.08);
-  --ring: 0 0 0 4px rgba(95, 90, 76, 0.18);
-  --radius-xl: 22px;
-  --radius-md: 12px;
+  --text: #1a1814;
+  --muted: #5b554c;
+  --border: #e6dfd3;
+  --shadow-lg: 0 12px 40px rgba(26, 24, 20, 0.12);
+  --shadow-md: 0 6px 18px rgba(26, 24, 20, 0.08);
+  --ring: 0 0 0 4px rgba(91, 85, 76, 0.18);
+  --radius-xl: 4px;
+  --radius-md: 4px;
 }
 
 /* ===== עמוד כללי ===== */
 .page {
   direction: rtl;
-  background: linear-gradient(145deg, #f0efee, #ffffff);
+  background: linear-gradient(145deg, #e6dfd3, #ffffff);
   background-attachment: fixed;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -50,11 +48,11 @@
   pointer-events: none;
 }
 .hero::before {
-  width: 300px; height: 300px; background: #9e9b7f;
+  width: 300px; height: 300px; background: #d9c7a3;
   top: -100px; right: -100px;
 }
 .hero::after {
-  width: 420px; height: 420px; background: #9e9b7f;
+  width: 420px; height: 420px; background: #d9c7a3;
   bottom: -160px; left: -160px;
 }
 
@@ -74,17 +72,18 @@
   font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.4rem);
   margin: 0 0 10px;
   line-height: 1.25;
+  font-family: var(--serif);
 }
 
 .subText {
   font-size: 1.05rem;
-  color: #56637a;
+  color: #5b554c;
   margin: 0 0 8px;
 }
 
 .aiAssistantText {
   font-size: 0.95rem;
-  color: #6b7280;
+  color: #8c857a;
   margin: 0 0 18px;
 }
 
@@ -104,12 +103,12 @@
   align-items: center;
   justify-content: center;
   padding: 12px 18px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-weight: 600;
   text-decoration: none;
   color: var(--text);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5ef 100%);
   box-shadow: var(--shadow-md);
   cursor: pointer;
   transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
@@ -119,23 +118,23 @@
 .sortBtn:hover,
 .tagBtn:hover {
   transform: translateY(-1px);
-  border-color: #444132;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
+  border-color: #5b554c;
+  box-shadow: 0 10px 26px rgba(26, 24, 20, 0.12);
 }
 .actionButton:active,
 .sortBtn:active,
 .tagBtn:active { transform: translateY(0); }
 
 .sortBtnDanger {
-  border-color: #d6c3b1;
-  background: linear-gradient(180deg, #fcfaf8 0%, #fff7ec 100%);
-  color: #74552c;
+  border-color: #e6dfd3;
+  background: linear-gradient(180deg, #f8f5ef 0%, #f3ecdf 100%);
+  color: #8a6c38;
 }
 .tagBtn { padding: 6px 12px; font-size: .9rem; }
 .tagBtnDanger {
-  border-color: #fff1d7;
-  background: linear-gradient(180deg, #fffaf5 0%, #fff6ec 100%);
-  color: #584f42;
+  border-color: #f3ecdf;
+  background: linear-gradient(180deg, #f3ecdf 0%, #f3ecdf 100%);
+  color: #5b554c;
 }
 
 /* ===== אזור הוספת קטגוריה (בתוך ההירו) ===== */
@@ -149,22 +148,22 @@
 .input {
   width: 100%;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 12px 16px;
   font-size: 1rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5ef 100%);
   box-shadow: var(--shadow-md);
   outline: none;
   transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .input:focus {
-  border-color: #b8b4a6;
+  border-color: #8c857a;
   box-shadow: var(--ring);
 }
 .input:hover,
 .input:focus {
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
+  border-color: #e6dfd3;
+  box-shadow: 0 10px 26px rgba(26, 24, 20, 0.12);
   transform: translateY(-1px);
 }
 
@@ -202,7 +201,7 @@
 .categoryName {
   font-weight: 600;
   font-size: 1.05rem;
-  color: #0f172a;
+  color: #1a1814;
 }
 
 .actionsRow {
@@ -231,7 +230,7 @@
   align-items: center;
   justify-content: space-between;
   background: #f9fbff;
-  border: 1px solid #e9eef8;
+  border: 1px solid #f8f5ef;
   border-radius: var(--radius-md);
   padding: 8px 10px;
 }

@@ -4,8 +4,8 @@
   justify-content: center;
   align-items: center;
   padding: 60px 20px;
-  font-family: "Heebo", sans-serif;
-  background: linear-gradient(135deg, #f0f0f0, #ffffff);
+  font-family: var(--sans);
+  background: linear-gradient(135deg, #f8f5ef, #ffffff);
   position: relative;
   overflow: hidden;
 }
@@ -24,7 +24,7 @@
 .container::before {
   width: 300px;
   height: 300px;
-  background: #1d1d1d;
+  background: #d9c7a3;
   top: -120px;
   right: -100px;
 }
@@ -32,7 +32,7 @@
 .container::after {
   width: 350px;
   height: 350px;
-  background: #2e2e2e;
+  background: #d9c7a3;
   bottom: -13px;
   left: -12px;
 }
@@ -48,8 +48,8 @@
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(6px);
   padding: 40px 30px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(26, 24, 20, 0.2);
   max-width: 400px;
   width: 100%;
   animation: fadeIn 0.6s ease;
@@ -59,15 +59,16 @@
 .formContainer h1 {
   font-size: 2rem;
   margin-bottom: 20px;
-  color: #222;
+  color: #1a1814;
+  font-family: var(--serif);
 }
 
 input {
   padding: 12px;
   margin-bottom: 15px;
   width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid #e6dfd3;
+  border-radius: 3px;
   font-size: 1rem;
 }
 
@@ -92,13 +93,13 @@ button:hover {
 .registerLink {
   margin-top: 15px;
   font-size: 0.95rem;
-  color: #007bff;
+  color: #8a6c38;
   cursor: pointer;
 }
 
 .forgotLink:hover,
 .registerLink:hover {
-  color: #0056b3;
+  color: #8a6c38;
   text-decoration: underline;
 }
 
@@ -118,11 +119,12 @@ button:hover {
 @media (max-width: 600px) {
   .formContainer {
     padding: 30px 20px;
-    border-radius: 12px;
+    border-radius: 4px;
   }
 
   .formContainer h1 {
     font-size: 1.7rem;
+    font-family: var(--serif);
   }
 
   button {

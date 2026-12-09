@@ -16,21 +16,21 @@
    --------------------------------------------------------- */
 .container {
   /* רקע מודרני בהיר עם גרדיאנט, לפי שאר האתר */
-  background: linear-gradient(to bottom, #fcfaf7, #ffffff);
+  background: linear-gradient(to bottom, #f3ecdf, #ffffff);
   min-height: 80vh;
   padding: 100px 0 100px;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
   direction: rtl;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  color: #0f172a;
+  color: #1a1814;
 }
 
 .loading {
   width: 100%;
   text-align: center;
-  color: #64748b;
+  color: #8c857a;
   font-weight: 600;
 }
 
@@ -39,8 +39,8 @@
   max-width: min(95vw, 1200px);
   margin-inline: auto;
   background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(26, 24, 20, 0.08);
   padding: 24px;
 }
 
@@ -63,8 +63,8 @@
 /* כותרות משנה אחידות לכל הסקשנים */
 .sectionTitle {
   font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem);
-  font-weight: 900;
-  color: #111827;
+  font-weight: 500;
+  color: #1a1814;
   margin: 0 0 14px;
 }
 
@@ -78,7 +78,7 @@
   gap: 16px;
   margin-bottom: 18px;
   padding: 10px 4px 6px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e6dfd3;
 }
 
 .titleBlock {
@@ -90,12 +90,13 @@
 
 .title {
   font-size: clamp(1.2rem, 1.1rem + 1.2vw, 1.9rem);
-  font-weight: 900;
-  color: #0f172a;
+  font-weight: 500;
+  color: #1a1814;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-family: var(--serif);
 }
 
 /* תגיות מצב */
@@ -104,34 +105,34 @@
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   border: 1px solid transparent;
 }
 
 .badgeLive {
-  color: #065f46;
-  background: #ecfdf5;
-  border-color: #bbf7d0;
+  color: #3f6b4a;
+  background: #eef3ec;
+  border-color: #cddccf;
   animation: pulse 1.8s infinite;
 }
 .badgeEnded {
-  color: #b45309;
-  background: #fffbeb;
-  border-color: #fde68a;
+  color: #a9884f;
+  background: #f3ecdf;
+  border-color: #e9dcc3;
 }
 .badgeSoon {
-  color: #334155;
-  background: #f1f5f9;
-  border-color: #e2e8f0;
+  color: #3d4a5c;
+  background: #f8f5ef;
+  border-color: #e6dfd3;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.35); }
-  70% { box-shadow: 0 0 0 10px rgba(13, 148, 136, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(138, 108, 56, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(138, 108, 56, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(138, 108, 56, 0); }
 }
 
 .metaBlock {
@@ -148,22 +149,22 @@
   text-align: center;
   min-width: 120px;
   padding: 6px 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: #f8f5ef;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
 }
 
 .metaLabel {
   font-size: 0.78rem;
-  color: #64748b;
+  color: #8c857a;
   font-weight: 700;
   letter-spacing: .02em;
 }
 
 .metaValue {
   font-size: 1.05rem;
-  font-weight: 900;
-  color: #0f172a;
+  font-weight: 600;
+  color: #1a1814;
 }
 
 /* ---------------------------------------------------------
@@ -173,7 +174,7 @@
 .description {
   font-size: 1rem;
   line-height: 1.7;
-  color: #2b2b2b;
+  color: #1a1814;
   margin: 6px 0 14px;
 }
 
@@ -186,23 +187,23 @@
 .galleryImage {
   width: clamp(120px, 32vw, 160px);
   height: clamp(120px, 32vw, 160px);
-  border-radius: 14px;
+  border-radius: 4px;
   object-fit: cover;
   background: #fff;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0 12px rgba(26, 24, 20, 0.06);
   transition: transform .2s ease, box-shadow .2s ease;
   cursor: zoom-in;
 }
 .galleryImage:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 18px rgba(0,0,0,.08);
+  box-shadow: 0 10px 18px rgba(26, 24, 20, 0.08);
 }
 
 .noImages {
-  background: #f8fafc;
-  color: #64748b;
-  border: 1px dashed #cbd5e1;
-  border-radius: 12px;
+  background: #f8f5ef;
+  color: #8c857a;
+  border: 1px dashed #e6dfd3;
+  border-radius: 4px;
   padding: 16px;
 }
 
@@ -215,8 +216,8 @@
 
 .currentPrice {
   font-size: 1.15rem;
-  font-weight: 900;
-  color: #111827;
+  font-weight: 600;
+  color: #1a1814;
   margin-bottom: 8px;
 }
 
@@ -226,29 +227,29 @@
 .timeRemaining,
 .countdownToStart {
   font-size: .98rem;
-  color: #334155;
+  color: #3d4a5c;
   margin: 8px 0 10px;
 }
 
 /* הודעות סטטוס זכייה/הפסד */
 .winner {
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #047857;
-  background: #ecfdf5;
-  border: 1px solid #bbf7d0;
-  border-radius: 12px;
+  font-weight: 600;
+  color: #3f6b4a;
+  background: #eef3ec;
+  border: 1px solid #cddccf;
+  border-radius: 4px;
   padding: 10px 12px;
   text-align: center;
 }
 
 .loser {
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #b45309;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  border-radius: 12px;
+  font-weight: 600;
+  color: #a9884f;
+  background: #f3ecdf;
+  border: 1px solid #e9dcc3;
+  border-radius: 4px;
   padding: 10px 12px;
   text-align: center;
 }
@@ -263,8 +264,8 @@
 .timerBar {
   width: 100%;
   height: 10px;
-  background-color: #e2e8f0;
-  border-radius: 999px;
+  background-color: #e6dfd3;
+  border-radius: 2px;
   overflow: hidden;
   margin-bottom: 6px;
 }
@@ -274,7 +275,7 @@
   inset: 0 auto 0 0;                /* top:0; right:auto; bottom:0; left:0 */
   height: 100%;
   width: 0%;
-  border-radius: 999px;
+  border-radius: 2px;
   transition: width 1s linear, background-color .3s linear, box-shadow .3s linear;
 }
 
@@ -283,10 +284,10 @@
    --------------------------------------------------------- */
 .bidButton,
 .paymentButton {
-  background-color: #000;
+  background-color: #1a1814;
   color: #fff;
   padding: 12px 20px;
-  border-radius: 30px;
+  border-radius: 4px;
   font-size: 1rem;
   cursor: pointer;
   transition: transform .12s ease, background-color .2s ease, box-shadow .2s ease;
@@ -301,20 +302,20 @@
   min-width: 200px;      /* שיראה אחיד */
   max-width: 280px;      /* שלא יתפוס יותר מדי */
   
-  box-shadow: 0 6px 16px rgba(0,0,0,.08);
+  box-shadow: 0 6px 16px rgba(26, 24, 20, 0.08);
 }
 
 
 .bidButton:hover,
 .paymentButton:hover {
-  background-color: #222;
+  background-color: #1a1814;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(0,0,0,.12);
+  box-shadow: 0 10px 22px rgba(26, 24, 20, 0.12);
 }
 .bidButton:active,
 .paymentButton:active {
   transform: translateY(0);
-  box-shadow: 0 6px 16px rgba(0,0,0,.08);
+  box-shadow: 0 6px 16px rgba(26, 24, 20, 0.08);
 }
 .btnDisabled,
 .bidButton[disabled],
@@ -330,11 +331,11 @@
    --------------------------------------------------------- */
 .chatPanel {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   padding: 12px;
   height: 100%;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.04);
 }
 
 .chatPanel .sectionTitle {
@@ -348,18 +349,18 @@
   line-height: 1.6;
   padding-right: 6px; /* מקום ל־scroll */
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f1f5f9;
+  scrollbar-color: #e6dfd3 #f8f5ef;
 }
 .chatLog::-webkit-scrollbar {
   width: 8px;
 }
 .chatLog::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 999px;
+  background: #e6dfd3;
+  border-radius: 2px;
 }
 .chatLog::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 999px;
+  background: #f8f5ef;
+  border-radius: 2px;
 }
 
 .chatRow {
@@ -386,8 +387,8 @@ a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 .chatLog:focus-visible {
-  box-shadow: 0 0 0 3px rgba(189,162,116,.35);
-  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(169, 136, 79, 0.35);
+  border-radius: 3px;
 }
 
 /* המרווחים קטנים יותר במסכים צרים */

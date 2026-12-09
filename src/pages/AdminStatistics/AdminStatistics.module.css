@@ -1,34 +1,32 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap");
-
 /* ===== Tokens תואמי אתר ===== */
 :root{
   --page-w:1160px;
 
-  --ink:#0f172a;
-  --muted:#64748b;
+  --ink:#1a1814;
+  --muted:#8c857a;
 
-  --primary:#1a89ff;
-  --secondary:#14b8a6;
-  --accent:#ffa502;
+  --primary:#8a6c38;
+  --secondary:#8a6c38;
+  --accent:#a9884f;
 
   --card:#ffffff;
-  --border:#e8eef5;
+  --border:#e6dfd3;
 
-  --ring:0 0 0 4px rgba(26,137,255,.16);
-  --radius:16px;
-  --radius-lg:22px;
+  --ring:0 0 0 4px rgba(138, 108, 56, 0.16);
+  --radius:4px;
+  --radius-lg:4px;
 
-  --shadow:0 12px 40px rgba(16,24,40,.12);
-  --shadow-soft:0 6px 18px rgba(2,32,71,.08);
+  --shadow:0 12px 40px rgba(26, 24, 20, 0.12);
+  --shadow-soft:0 6px 18px rgba(26, 24, 20, 0.08);
 }
 
 /* ===== מעטפת עמוד – גרדיאנט, ללא כתמים ===== */
 .page{
   direction:rtl;
-  font-family:"Heebo",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  font-family: var(--sans);
   color:var(--ink);
   min-height:100vh;
-  background: linear-gradient(145deg, #f0efee, #ffffff);
+  background: linear-gradient(145deg, #e6dfd3, #ffffff);
   background-attachment: fixed;
 
   display:flex;
@@ -55,19 +53,20 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border:1px solid var(--border);
-  border-radius:22px;
+  border-radius:4px;
   padding:28px 22px 22px;
   box-shadow: var(--shadow);
 }
 .title{
   margin:0 0 6px;
   font-size:clamp(1.8rem,1.2rem + 1.4vw,2.3rem);
-  font-weight:800;
+  font-weight: 500;
   letter-spacing:.2px;
   background: linear-gradient(90deg, var(--primary), var(--secondary));
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
+  font-family: var(--serif);
 }
 .subtitle{
   margin:0;
@@ -96,7 +95,7 @@
 .adminStatsSectionTitle{
   margin:0;
   font-size:1.15rem;
-  font-weight:800;
+  font-weight: 500;
   color:var(--ink);
   text-align:center;
 }
@@ -130,7 +129,7 @@
   height:40px;
   padding:0 12px;
   border:1px solid var(--border);
-  border-radius:10px;
+  border-radius:3px;
   background:#fff;
   color:var(--ink);
   outline:none;
@@ -142,14 +141,14 @@
 .adminStatsFiltersRow input[type="date"]:hover,
 .adminStatsFiltersRow select:hover{
   transform: translateY(-1px);
-  border-color:#bcd7ff;
-  box-shadow:0 10px 26px rgba(2,32,71,.12);
+  border-color:#e6dfd3;
+  box-shadow:0 10px 26px rgba(26, 24, 20, 0.12);
 }
 .filtersRow input[type="date"]:focus,
 .filtersRow select:focus,
 .adminStatsFiltersRow input[type="date"]:focus,
 .adminStatsFiltersRow select:focus{
-  border-color:#1a89ff;
+  border-color:#8a6c38;
   box-shadow: var(--ring);
 }
 
@@ -157,9 +156,9 @@
 .allTimeBtn{
   height:40px;
   padding:0 14px;
-  border-radius:12px;
+  border-radius:4px;
   border:1px solid var(--border);
-  background: linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);
+  background: linear-gradient(180deg,#ffffff 0%,#f8f5ef 100%);
   color:var(--ink);
   font-weight:600;
   cursor:pointer;
@@ -168,8 +167,8 @@
 }
 .allTimeBtn:hover{
   transform: translateY(-1px);
-  border-color:#bcd7ff;
-  box-shadow:0 10px 26px rgba(2,32,71,.12);
+  border-color:#e6dfd3;
+  box-shadow:0 10px 26px rgba(26, 24, 20, 0.12);
 }
 .allTimeBtn:disabled{
   opacity:.7;
@@ -210,7 +209,7 @@
   background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.48));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(232,238,245,.85);
+  border: 1px solid rgba(230, 223, 211, 0.85);
   box-shadow: var(--shadow);
   border-radius: var(--radius-lg);
 
@@ -238,15 +237,15 @@
 .card:hover,
 .adminStatsCard:hover{
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--primary) 35%, rgba(232,238,245,.85));
-  box-shadow: 0 14px 40px rgba(26,35,58,.16);
+  border-color: color-mix(in srgb, var(--primary) 35%, rgba(230, 223, 211, 0.85));
+  box-shadow: 0 14px 40px rgba(26, 24, 20, 0.16);
 }
 
 /* כותרות/סרגלים בתוך כרטיס */
 .cardTitle,
 .adminStatsCardTitle{
   margin:0 0 .6rem;
-  font-weight:800;
+  font-weight: 500;
   color:var(--ink);
   font-size:1.05rem;
   display:flex;
@@ -281,7 +280,7 @@
 .adminStatsInlineFilters select{
   padding:.4rem .7rem;
   border:1px solid var(--border);
-  border-radius:10px;
+  border-radius:3px;
   background:#fff;
   color:var(--ink);
 }
@@ -302,7 +301,7 @@
   margin:.5rem 0; color:var(--muted); font-weight:600; text-align:center;
 }
 .conv, .adminStatsConv{
-  margin-top:.6rem; font-weight:800; color:var(--ink); text-align:center;
+  margin-top:.6rem; font-weight: 600; color:var(--ink); text-align:center;
 }
 
 /* ===== רספונסיבי – רווח עליון ===== */
@@ -313,7 +312,7 @@
 :global(.recharts-rectangle),
 :global(.recharts-sector){ cursor:pointer; }
 :global(.recharts-cartesian-axis-tick text){
-  fill:#64748b; font-weight:600; font-size:12px;
+  fill:#8c857a; font-weight:600; font-size:12px;
 }
 :global(.recharts-cartesian-grid-horizontal line),
 :global(.recharts-cartesian-grid-vertical line){
@@ -321,5 +320,5 @@
 }
 
 /* ===== A11y / מיקרו-פוליש ===== */
-:focus-visible{ outline:none; box-shadow: var(--ring); border-color:#1a89ff; }
+:focus-visible{ outline:none; box-shadow: var(--ring); border-color:#8a6c38; }
 ::selection{ background: color-mix(in srgb, var(--primary) 25%, transparent); }

@@ -1,20 +1,20 @@
 /* --- Theme tokens (התאמה לשאר האתר) --- */
 :root {
-  --bg: #f7f7f7;
+  --bg: #f8f5ef;
   --card: #ffffff;
-  --text: #111111;
-  --muted: #6b7280;          /* אפור עדין לטקסט משני */
-  --border: #e5e7eb;         /* אפור לקווים/מסגרות */
-  --primary: #000000;        /* שחור */
+  --text: #1a1814;
+  --muted: #8c857a;          /* אפור עדין לטקסט משני */
+  --border: #e6dfd3;         /* אפור לקווים/מסגרות */
+  --primary: #1a1814;        /* שחור */
   --primary-contrast: #ffffff;
-  --accent: #312a16;         /* זהב */
-  --accent-700: #3a3319;     /* זהב כהה */
-  --accent-800: #322d1b;     /* זהב כהה יותר */
-  --focus: #6b5d2f33;        /* היילייט פוקוס עדין */
-  --shadow: 0 8px 24px rgba(0,0,0,.08);
-  --radius-xl: 18px;
-  --radius-lg: 12px;
-  --radius-md: 10px;
+  --accent: #8a6c38;         /* זהב */
+  --accent-700: #8a6c38;     /* זהב כהה */
+  --accent-800: #8a6c38;     /* זהב כהה יותר */
+  --focus: rgba(138, 108, 56, 0.2);        /* היילייט פוקוס עדין */
+  --shadow: 0 8px 24px rgba(26, 24, 20, 0.08);
+  --radius-xl: 4px;
+  --radius-lg: 4px;
+  --radius-md: 3px;
 }
 
 /* --- Container --- */
@@ -27,7 +27,7 @@
   box-shadow: var(--shadow);
   direction: rtl;
   text-align: right;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   color: var(--text);
 }
 
@@ -37,7 +37,8 @@ h3 {
   margin: 0 0 18px 0;
   color: var(--text);
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  font-weight: 700;
+  font-weight: 500;
+  font-family: var(--serif);
 }
 
 /* --- Delivery options (רדיואים) --- */
@@ -57,7 +58,7 @@ h3 {
   padding: 10px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: #fafafa;
+  background: #f8f5ef;
   cursor: pointer;
   transition: box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
 }
@@ -67,8 +68,8 @@ h3 {
 }
 
 .deliveryOptions label:hover {
-  box-shadow: 0 4px 14px rgba(0,0,0,.06);
-  border-color: #ddd;
+  box-shadow: 0 4px 14px rgba(26, 24, 20, 0.06);
+  border-color: #e6dfd3;
   background: #fff;
 }
 
@@ -76,7 +77,7 @@ h3 {
 .deliveryOnlyNote {
   margin-bottom: 14px;
   padding: 10px 12px;
-  background: #fafafa;
+  background: #f8f5ef;
   border: 1px dashed var(--border);
   border-radius: var(--radius-md);
   color: var(--muted);
@@ -93,7 +94,7 @@ h3 {
 .pickupTitle {
   margin: 0  .5rem 0;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mutedText {
@@ -106,7 +107,7 @@ h3 {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: .850rem 1rem;
-  background: #fafafa;
+  background: #f8f5ef;
   width: 100%;
 }
 
@@ -125,7 +126,7 @@ h3 {
 
 .label {
   font-weight: 600;
-  color: #444;
+  color: #5b554c;
 }
 
 .value {
@@ -156,7 +157,7 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   font-size: 1rem;
-  background: #fdfaf5;           /* 🤎 רקע לבן-זהוב עדין */
+  background: #f3ecdf;           /* 🤎 רקע לבן-זהוב עדין */
   transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
   color: var(--text);
 }
@@ -167,7 +168,7 @@ input:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent);          /* מסגרת בזהב */
-  box-shadow: 0 0 0 4px rgba(107, 93, 47, 0.25); /* היילייט זהוב שקוף */
+  box-shadow: 0 0 0 4px rgba(138, 108, 56, 0.25); /* היילייט זהוב שקוף */
   background: #fffdf8;                  /* גוון מעט יותר בהיר בפוקוס */
 }
 
@@ -208,8 +209,8 @@ textarea {
 
 /* שגיאה לטלפון */
 .error {
-  border-color: #533615 !important;
-  box-shadow: 0 0 0 2px rgba(131, 65, 63, 0.253) !important;
+  border-color: #8a6c38 !important;
+  box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.253) !important;
 }
 
 /* --- Buttons (שומרים שמות מחלקה כפי שקיימים בקוד) --- */
@@ -217,10 +218,10 @@ textarea {
 /* כפתור שליחת טופס */
 .submitBtn {
   grid-column: 1 / -1;
-  background-color: #69614e;
+  background-color: #5b554c;
   color: var(--primary-contrast);
   border: none;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 12px 18px;
   font-size: 1rem;
   font-weight: 600;
@@ -245,10 +246,10 @@ textarea {
 /* כפתור שימוש בכתובת מגורים */
 .useSavedBtn {
   width: 100%;
-  background-color: #69614e;
+  background-color: #5b554c;
   color: #fff;
   border: none;
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 10px 16px;
   font-weight: 600;
   cursor: pointer;
@@ -277,7 +278,7 @@ select::-ms-expand {
 
 input::placeholder,
 textarea::placeholder {
-  color: #9ca3af;
+  color: #8c857a;
 }
 
 button:focus-visible,

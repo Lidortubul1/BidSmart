@@ -1,24 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap");
-
 /* טוקנים ועוגנים */
 :root{
   --ap-card:#ffffff;
-  --ap-text:#0f172a;
-  --ap-muted:#56637a;
-  --ap-border:#e2e8f0;
-  --ap-shadow-lg:0 12px 40px rgba(16,24,40,.12);
-  --ap-shadow-md:0 6px 18px rgba(2,32,71,.08);
-  --ap-ring:0 0 0 4px rgba(26,137,255,.18);
-  --ap-radius-xl:22px;
+  --ap-text:#1a1814;
+  --ap-muted:#5b554c;
+  --ap-border:#e6dfd3;
+  --ap-shadow-lg:0 12px 40px rgba(26, 24, 20, 0.12);
+  --ap-shadow-md:0 6px 18px rgba(26, 24, 20, 0.08);
+  --ap-ring:0 0 0 4px rgba(138, 108, 56, 0.18);
+  --ap-radius-xl:4px;
   --page-w:1160px;
 }
 
 /* ===== מעטפת עמוד עם כתמים כמו שאר האתר ===== */
 .page{
   direction: rtl;
-  background: linear-gradient(145deg, #f0efee, #ffffff);
+  background: linear-gradient(145deg, #e6dfd3, #ffffff);
   background-attachment: fixed;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
   color: var(--ap-text);
   min-height: 100vh;
 
@@ -49,8 +47,8 @@
   filter: blur(120px);
   opacity: .33;
 }
-.pageBg::before{ left: -220px; background: #e8f0ff; }
-.pageBg::after { right: -220px; background: #fff3e6; }
+.pageBg::before{ left: -220px; background: #f8f5ef; }
+.pageBg::after { right: -220px; background: #f3ecdf; }
 
 /* מבטיח שהתוכן מעל הכתמים */
 .hero,
@@ -83,6 +81,7 @@
   font-size: 2.2rem;
   margin: 0 0 8px;
   line-height: 1.25;
+  font-family: var(--serif);
 }
 .subText{
   margin: 0;
@@ -108,9 +107,9 @@
   align-items:center;
   justify-content:center;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--ap-border);
-  background: linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);
+  background: linear-gradient(180deg,#ffffff 0%,#f8f5ef 100%);
   color: var(--ap-text);
   text-decoration: none;
   font-weight: 600;
@@ -119,8 +118,8 @@
 }
 .quickLinks a:hover{
   transform: translateY(-1px);
-  border-color:#bcd7ff;
-  box-shadow:0 10px 26px rgba(2,32,71,.12);
+  border-color:#e6dfd3;
+  box-shadow:0 10px 26px rgba(26, 24, 20, 0.12);
 }
 
 /* ===== כרטיסי תוכן (פניות/סטטיסטיקות) ===== */
@@ -140,9 +139,9 @@
 /* ===== כפתור השב לפניות (נשמר סגנון אבל קצת מלוטש) ===== */
 .replyBtn {
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 2px;
   border: 1px solid var(--ap-border);
-  background: linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);
+  background: linear-gradient(180deg,#ffffff 0%,#f8f5ef 100%);
   color: var(--ap-text);
   cursor: pointer;
   font-weight: 600;
@@ -155,13 +154,13 @@
 }
 .replyBtn:hover{
   transform: translateY(-1px);
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2,32,71,.12);
+  border-color: #e6dfd3;
+  box-shadow: 0 10px 26px rgba(26, 24, 20, 0.12);
 }
 .replyBtn:focus-visible{
   outline: none;
   box-shadow: var(--ap-ring);
-  border-color: #1a89ff;
+  border-color: #8a6c38;
 }
 
 /* ===== גרסה ישנה של כרטיסי סטטיסטיקות (אם תחזיר) — שמרתי כדי שיהיה תואם אתר ===== */
@@ -174,7 +173,7 @@
 .card {
   background: var(--ap-card);
   border: 1px solid var(--ap-border);
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 16px;
   text-align: center;
   box-shadow: var(--ap-shadow-md);
@@ -183,6 +182,7 @@
   font-size: .98rem;
   margin: 0 0 8px;
   color: var(--ap-muted);
+  font-family: var(--serif);
 }
 .card p {
   font-size: 1.2rem;
@@ -195,5 +195,6 @@
   .page{ padding-top: 120px; }
   .pageBg::before, .pageBg::after{ width:520px; height:520px; filter: blur(90px); opacity:.3; }
   .heroCard{ padding: 22px; }
-  .heroText h1{ font-size: 1.9rem; }
+  .heroText h1{ font-size: 1.9rem;
+  font-family: var(--serif); }
 }

@@ -1,12 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap");
+/* דף הבית (וגם לוחות קונה/מוכר) – עיצוב יוקרתי ונקי:
+   רקע שמנת, כותרות סריף גדולות, הדגשות זהב, כפתורים בפינות חדות */
 
 /* ===== עמוד כללי ===== */
 .page {
   direction: rtl;
-  background: linear-gradient(145deg, #f0efee, #ffffff);
-  background-attachment: fixed; /* נשאר יפה בגלילה */
-  font-family: "Heebo", sans-serif;
-  color: #0f172a;
+  background: var(--ivory);
+  font-family: var(--sans);
+  color: var(--ink);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -14,294 +14,296 @@
 
 /* ===== Hero עליון ===== */
 .hero {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 96px 5% 56px;
-  background: transparent;      /* שקוף כמו בעמודים האחרים */
-  position: relative;
-  overflow: visible;
-  z-index: 1;
+  padding: 88px 6% 80px;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(169, 136, 79, 0.10), transparent 70%),
+    var(--ivory);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
 
-/* כתמי אור מטושטשים */
-.hero::before,
-.hero::after {
+/* מסגרת דקה פנימית – תחושת "קטלוג" */
+.hero::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.28;
-  z-index: 0;
+  inset: 22px 4%;
+  border: 1px solid rgba(169, 136, 79, 0.28);
   pointer-events: none;
-}
-.hero::before {
-  width: 300px; height: 300px; background: #9e9b7f;
-  top: -100px; right: -100px;
-}
-.hero::after {
-  width: 420px; height: 420px; background: #9e9b7f;
-  bottom: -160px; left: -160px;
 }
 
 .heroText {
-  max-width: 700px;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
-  padding: 36px 28px;
-  border-radius: 22px;
-  box-shadow: 0 12px 40px rgba(16, 24, 40, 0.12);
   position: relative;
   z-index: 1;
+  max-width: 720px;
   margin-inline: auto;
 }
 
+/* קישוט זהב קטן מעל הכותרת */
+.heroText::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto 28px;
+  background: var(--gold);
+  box-shadow: 0 6px 0 -0.5px var(--gold);
+}
+
 .heroText h1 {
-  font-size: 2.4rem;
-  margin: 0 0 10px;
-  line-height: 1.25;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 22px;
 }
 
 .subText {
-  font-size: 1.05rem;
-  color: #56637a;
-  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
 }
 
 .aiAssistantText {
-  font-size: 0.95rem;
-  color: #6b7280;
-  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 34px;
 }
 
-/* כפתורי פעולה ממורכזים */
-.actions {
+/* ===== כפתורים ===== */
+.actions,
+.authLinks {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
 }
-/* שורת כפתורי התחברות/הרשמה – כמו sortBar, בשורה אחת וממורכז */
-.authLinks {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;          /* כמו ה-gap של .sortBar */
-  flex-wrap: wrap;   /* שהכול יישבר יפה במובייל */
-  margin-top: 10px;  /* רווח קטן מתחת לטקסט */
-}
 
-/* שיהיו בדיוק כמו כפתורי המיון (.sortBtn) */
-.loginLink,
-.registerLink {
-  border: 1px solid #685c4b;
-  background: linear-gradient(180deg, #ffffff 0%, #343433 100%);
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 600;
-  text-decoration: none;
-  color: #0f172a;
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.06);
-  transition: background .2s ease, transform .06s ease, box-shadow .2s ease, border-color .2s ease;
-}
-
-/* הובר/אקטיב – אותו אפקט כמו .sortBtn */
-.loginLink:hover,
-.registerLink:hover {
-  transform: translateY(-1px);
-  border-color: #7e7543;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
-}
-
-.loginLink:active,
-.registerLink:active {
-  transform: translateY(0);
-}
-
-/* אופציונלי: מצב "פעיל" (אם תרצי להדגיש אחד מהם), תואם ל-.sortBtnActive */
-.authLinkActive {
-  border-color: #9e9b7f;
-  box-shadow: 0 8px 20px rgba(158, 155, 127, 0.22);
-}
-
-/* מובייל */
-@media (max-width: 768px) {
-  .authLinks { gap: 8px; }
-}
-
-/* כפתור פעולה – גלולה עם גרדיאנט עדין כמו שאר הבקרים */
 .actionButton,
 .loginLink,
 .registerLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 18px;
-  border-radius: 999px;
-  font-weight: 600;
+  min-width: 150px;
+  padding: 14px 28px;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-decoration: none;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.08);
-  transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
-.actionButton:hover,
+
+/* ראשי – שחור מלא */
+.loginLink,
+.actions > .actionButton:first-child {
+  background: var(--ink);
+  color: var(--ivory);
+  border: 1px solid var(--ink);
+}
+
 .loginLink:hover,
-.registerLink:hover {
-  transform: translateY(-1px);
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
+.actions > .actionButton:first-child:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+}
+
+/* משני – מסגרת דקה */
+.registerLink,
+.actionButton {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.registerLink:hover,
+.actionButton:hover {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.authLinkActive {
+  border-color: var(--gold);
 }
 
 /* ===== אזור מוצרים ===== */
 .productsSection {
-  padding: 3px 5% 6px;
+  padding: 64px 4% 24px;
 }
 
+/* כותרת עם קווים דקים משני הצדדים */
 .productsSection h2 {
-  text-align: center;
-  margin: 0 0 10px;
-  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 2rem;
+  color: var(--ink);
 }
 
-/* חיפוש ממורכז בסגנון האחיד */
+.productsSection h2::before,
+.productsSection h2::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ===== חיפוש ומיון ===== */
+.searchAndSortRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 8px;
+}
+
 .searchContainer {
   display: flex;
   justify-content: center;
   width: 100%;
 }
+
 .searchInput {
-  width: min(520px, 92vw);
-  padding: 10px 16px;
-  border-radius: 999px;                       /* 👈 גלולה */
-  border: 1px solid #e2e8f0;                  /* כמו .sortBtn */
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.08);
+  width: min(560px, 92vw);
+  padding: 14px 4px;
+  border: none;
+  border-bottom: 1px solid var(--ink-soft);
+  border-radius: 0;
+  background: transparent;
   outline: none;
   direction: rtl;
-  color: #0f172a;
-  font-size: 16px;
-  transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
-}
-.searchInput:focus {
-  border-color: #b8b4a6;
-  box-shadow: 0 0 0 4px rgba(95, 90, 76, 0.18);
-}
-.searchInput:hover,
-.searchInput:focus {
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
-  transform: translateY(-1px);
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--ink);
+  transition: border-color 0.2s ease;
 }
 
-/* תקציר סינון + ניקוי – ממורכזים ונראים כמו תגיות */
+.searchInput::placeholder {
+  color: var(--muted);
+}
+
+.searchInput:hover,
+.searchInput:focus {
+  border-bottom-color: var(--gold);
+}
+
+.sortBar {
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sortBtn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 9px 18px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.sortBtn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.sortBtnActive {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.sortBtnActive:hover {
+  color: var(--ivory);
+}
+
+/* ===== תקציר סינון + ניקוי ===== */
 .filterBar {
-  margin: 8px 0 16px;
+  margin: 16px 0 4px;
   display: flex;
   gap: 12px;
   align-items: center;
-  justify-content: center;   /* היה flex-start */
+  justify-content: center;
   flex-wrap: wrap;
 }
 
 .filterInfo {
-  background: #f5f9ff;
-  border: 1px solid #e2e8f0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  color: #0f172a;
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.06);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
 
-/* כפתור ניקוי בסגנון "תג" */
 .clearFilterBtn {
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  padding: 8px 14px;
-  border-radius: 999px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--gold);
+  padding: 4px 2px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--gold-dark);
   cursor: pointer;
-  font-weight: 600;
-  transition: background .2s ease, transform .06s ease, box-shadow .2s ease, border-color .2s ease;
-  color: #0f172a;
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.06);
 }
-.clearFilterBtn:hover {
-  transform: translateY(-1px);
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
-}
-.clearFilterBtn:active { transform: translateY(0); }
 
-/* ===== פוטר פשוט (נשאר אם תרצה) ===== */
+.clearFilterBtn:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ===== פוטר פשוט (לתאימות) ===== */
 .footer {
   text-align: center;
   padding: 20px;
   margin-top: auto;
-  background-color: #f3f4f6;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--muted);
 }
 
 /* ===== מובייל ===== */
 @media (max-width: 768px) {
-  .heroText { padding: 24px; }
-  .heroText h1 { font-size: 2rem; }
-  .subText { font-size: 1rem; }
-  .actions { gap: 10px; }
+  .hero {
+    padding: 64px 6% 56px;
+  }
+  .hero::before {
+    inset: 12px 3%;
+  }
+  .subText {
+    font-size: 1rem;
+  }
   .actionButton,
   .loginLink,
-  .registerLink { width: 100%; text-align: center; }
-}
-
-/* שורת חיפוש + מיון */
-.searchAndSortRow {
-  display: flex;
-  flex-direction: column;      /* 👈 הכפתורים יורדים מתחת לחיפוש */
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  margin: 5px 7px 1px;
-}
-
-/* סרגל מיון */
-.sortBar {
-  display: inline-flex;
-  justify-content: center;     /* 👈 ממורכז */
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* כפתור מיון – בסגנון גלולה עדין שתואם לשאר */
-.sortBtn {
-  border: 1px solid #e2e8f0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background .2s ease, transform .06s ease, box-shadow .2s ease, border-color .2s ease;
-  color: #0f172a;
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.06);
-}
-
-.sortBtn:hover {
-  transform: translateY(-1px);
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
-}
-.sortBtn:active { transform: translateY(0); }
-/* מצב פעיל */
-.sortBtnActive {
-  border-color: #9e9b7f;
-  box-shadow: 0 8px 20px rgba(158, 155, 127, 0.22);
-}
-
-/* מובייל – מעט מרווחים רכים */
-@media (max-width: 768px) {
-  .searchAndSortRow { gap: 8px; }
-  .searchInput { width: min(600px, 94vw); }
+  .registerLink {
+    flex: 1 1 140px;
+  }
+  .productsSection {
+    padding-top: 44px;
+  }
+  .productsSection h2 {
+    font-size: 1.6rem;
+  }
 }

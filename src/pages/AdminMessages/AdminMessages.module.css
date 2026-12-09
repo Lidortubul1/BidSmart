@@ -1,21 +1,21 @@
 :root{
   --ap-card:#ffffff;
-  --ap-text:#0f172a;
-  --ap-muted:#56637a;
-  --ap-border:#e2e8f0;
-  --ap-shadow-lg:0 12px 40px rgba(16,24,40,.12);
-  --ap-shadow-md:0 6px 18px rgba(2,32,71,.08);
-  --ap-ring:0 0 0 4px rgba(26,137,255,.18);
-  --ap-radius-xl:22px;
+  --ap-text:#1a1814;
+  --ap-muted:#5b554c;
+  --ap-border:#e6dfd3;
+  --ap-shadow-lg:0 12px 40px rgba(26, 24, 20, 0.12);
+  --ap-shadow-md:0 6px 18px rgba(26, 24, 20, 0.08);
+  --ap-ring:0 0 0 4px rgba(138, 108, 56, 0.18);
+  --ap-radius-xl:4px;
   --page-w:1160px;
 }
 
 /* ===== מעטפת העמוד ===== */
 .page{
   direction:rtl;
-  background: linear-gradient(145deg, #f0efee, #ffffff);
+  background: linear-gradient(145deg, #e6dfd3, #ffffff);
   background-attachment: fixed;
-  font-family:"Heebo",sans-serif;
+  font-family: var(--sans);
   color:var(--ap-text);
   min-height:100vh;
 
@@ -57,13 +57,13 @@
   pointer-events:none;
 }
 .hero::before{
-  width:300px; height:300px; background:#9e9b7f;
+  width:300px; height:300px; background:#d9c7a3;
   top:-100px; 
   right:-220px;   /* 👈 יותר החוצה לצד ימין */
 }
 
 .hero::after{
-  width:420px; height:420px; background:#9e9b7f;
+  width:420px; height:420px; background:#d9c7a3;
   bottom:-160px; 
   left:-220px;    /* 👈 יותר החוצה לצד שמאל */
 }
@@ -88,6 +88,7 @@
   font-size:clamp(1.6rem,1.2rem + 1.2vw,2rem);
   line-height:1.25;
   color:var(--ap-text);
+  font-family: var(--serif);
 }
 .subtitle{ margin:0; color:var(--ap-muted); font-size:14px; text-wrap:balance; }
 
@@ -97,16 +98,16 @@
 }
 .btn{
   appearance:none; border:1px solid var(--ap-border); cursor:pointer; user-select:none;
-  border-radius:12px; font-weight:700; letter-spacing:.2px;
+  border-radius:4px; font-weight:700; letter-spacing:.2px;
   padding:10px 16px;
-  background:linear-gradient(180deg,#fff 0%,#f7fbff 100%);
+  background:linear-gradient(180deg,#fff 0%,#f8f5ef 100%);
   color:var(--ap-text);
   box-shadow:var(--ap-shadow-md);
   transition:transform .06s, box-shadow .2s, border-color .2s;
 }
-.btn:hover{ transform:translateY(-1px); border-color:#bcd7ff; box-shadow:0 10px 26px rgba(2,32,71,.12); }
-.btn:focus-visible{ outline:none; box-shadow:var(--ap-ring); border-color:#1a89ff; }
-.btnPrimary{ background:linear-gradient(180deg,#fff 0%,#f7fbff 100%); }
+.btn:hover{ transform:translateY(-1px); border-color:#e6dfd3; box-shadow:0 10px 26px rgba(26, 24, 20, 0.12); }
+.btn:focus-visible{ outline:none; box-shadow:var(--ap-ring); border-color:#8a6c38; }
+.btnPrimary{ background:linear-gradient(180deg,#fff 0%,#f8f5ef 100%); }
 
 /* ===== גוף הדף ===== */
 .contentCard{
@@ -139,11 +140,12 @@
   border-radius:var(--ap-radius-xl);
   box-shadow:var(--ap-shadow-lg);
 }
-.noAccess h2{ margin:0 0 6px; font-size:24px; color:var(--ap-text); }
+.noAccess h2{ margin:0 0 6px; font-size:24px; color:var(--ap-text);
+  font-family: var(--serif); }
 .noAccess p{ margin:0; font-size:14px; }
 .lockBadge{
-  width:54px; height:54px; border-radius:14px; display:grid; place-items:center; font-size:26px;
-  background:linear-gradient(180deg,#fff 0%,#f7fbff 100%);
+  width:54px; height:54px; border-radius:4px; display:grid; place-items:center; font-size:26px;
+  background:linear-gradient(180deg,#fff 0%,#f8f5ef 100%);
   border:1px solid var(--ap-border);
   box-shadow:var(--ap-shadow-md);
   margin-bottom:6px;
@@ -153,5 +155,6 @@
 @media (max-width:640px){
   .hero{ padding:70px 4% 42px; }
   .heroCard{ padding:24px; }
-  .title{ font-size:1.8rem; }
+  .title{ font-size:1.8rem;
+  font-family: var(--serif); }
 }

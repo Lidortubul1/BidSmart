@@ -4,17 +4,17 @@
 :root {
   --bg-start: #fcfcfc;
   --bg-end:   #ffffff;
-  --brand-1:  #b7a65e;  /* כתום רך */
-  --brand-2:  #b7a65e;  /* תכלת רך */
-  --text:     #222;
-  --muted:    #666;
+  --brand-1:  #a9884f;  /* כתום רך */
+  --brand-2:  #a9884f;  /* תכלת רך */
+  --text:     #1a1814;
+  --muted:    #5b554c;
   --card:     rgba(255, 255, 255, 0.68);
-  --border:   #e9e9e9;
-  --shadow:   0 8px 32px rgba(0, 0, 0, 0.08);
-  --radius-xl: 20px;
-  --radius-md: 12px;
-  --focus:    0 0 0 3px rgba(54, 82, 245, 0.25);
-  --accent:   #000000;
+  --border:   #e6dfd3;
+  --shadow:   0 8px 32px rgba(26, 24, 20, 0.08);
+  --radius-xl: 4px;
+  --radius-md: 4px;
+  --focus:    0 0 0 3px rgba(138, 108, 56, 0.25);
+  --accent:   #1a1814;
 }
 
 * { box-sizing: border-box; }
@@ -25,7 +25,7 @@
 .container {
   position: relative;                 /* חשוב כדי שהאלמנטים הדקורטיביים יהיו יחסיים */
   background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -84,7 +84,7 @@
 
 .infoBox:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 12px 40px rgba(26, 24, 20, 0.1);
 }
 
 /* =========================
@@ -95,8 +95,9 @@
   margin: 0 0 18px;
   line-height: 1.25;
   text-align: center;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: .2px;
+  font-family: var(--serif);
 }
 
 .section {
@@ -106,12 +107,13 @@
 .section h2 {
   font-size: 1.6rem;
   margin: 0 0 .5rem;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: var(--serif);
 }
 
 .section p {
   font-size: 1.12rem;
-  color: #333;
+  color: #5b554c;
   line-height: 1.75;
   margin: 0;
 }
@@ -139,8 +141,8 @@
   padding: 12px 14px;
   font-size: 1rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  font-family: inherit;
+  border-radius: 3px;
+  font-family: var(--sans);
   background: #fff;
   outline: none;
   transition: box-shadow .2s ease, border-color .2s ease;
@@ -149,7 +151,7 @@
 .form input:focus,
 .form textarea:focus,
 .input:focus {
-  border-color: #bfcaff;
+  border-color: #e6dfd3;
   box-shadow: var(--focus);
 }
 
@@ -157,15 +159,15 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #333;
+  color: #5b554c;
 }
 
 /* כפתור */
 .form button {
-  background-color: #000;
+  background-color: #1a1814;
   color: #fff;
   padding: 12px 22px;
-  border-radius: 30px;
+  border-radius: 4px;
   font-weight: 700;
   font-size: 1rem;
   border: none;
@@ -174,12 +176,12 @@
   width: fit-content;
 }
 
-.form button:hover { background-color: #333; }
+.form button:hover { background-color: #5b554c; }
 .form button:active { transform: translateY(1px); }
 .form button:focus-visible { box-shadow: var(--focus); }
 
 .success {
-  color: #128d3e;
+  color: #3f6b4a;
   font-weight: 700;
   margin-top: .5rem;
   text-align: center;
@@ -200,8 +202,8 @@
 }
 
 .faqItem:is(:hover, :focus-within) {
-  border-color: #d7defe;
-  box-shadow: 0 6px 18px rgba(54, 82, 245, 0.06);
+  border-color: #e6dfd3;
+  box-shadow: 0 6px 18px rgba(138, 108, 56, 0.06);
 }
 
 .faqQuestion {
@@ -222,9 +224,9 @@
 
 .faqBadge {
   font-size: 12px;
-  background: #EAE7DC;
+  background: #e6dfd3;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   white-space: nowrap;
 }
 
@@ -242,7 +244,7 @@
 
 .faqAnswer {
   padding: 0 18px 16px 18px;
-  color: #333;
+  color: #5b554c;
   font-size: 1.06rem;
   line-height: 1.75;
   animation: faqFade .18s ease both;
@@ -265,7 +267,7 @@
 .faqQuestion:focus-visible {
   outline: none;
   box-shadow: var(--focus);
-  border-radius: 8px;
+  border-radius: 3px;
 }
 
 /* =========================
@@ -276,8 +278,10 @@
 }
 
 @media (max-width: 768px) {
-  .title { font-size: 2.1rem; }
-  .section h2 { font-size: 1.35rem; }
+  .title { font-size: 2.1rem;
+  font-family: var(--serif); }
+  .section h2 { font-size: 1.35rem;
+  font-family: var(--serif); }
   .faqQuestion { grid-template-columns: 1fr auto; }
   .faqBadge { display: none; } /* לחסוך מקום במסכים צרים */
   .form button { width: 100%; font-size: 1rem; }

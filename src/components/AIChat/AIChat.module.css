@@ -3,11 +3,11 @@
   bottom: 20px;
   left: 20px;
   z-index: 999;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
 }
 
 .chatToggle {
-  background-color: #000;
+  background-color: #1a1814;
   color: #fff;
   border: none;
   border-radius: 50%;
@@ -15,7 +15,7 @@
   height: 60px;
   font-size: 1.6rem;
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 8px rgba(26, 24, 20, 0.2);
 }
 
 .chatBox {
@@ -23,22 +23,22 @@
   height: 420px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);
-  border-radius: 25px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(26, 24, 20, 0.1);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  font-family: "Heebo", sans-serif;
+  font-family: var(--sans);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #EAE7DC; 
-  color: #000000;
+  background-color: #e6dfd3; 
+  color: #1a1814;
   padding: 10px 20px;
-  border-radius: 25px 25px 0 0;
+  border-radius: 4px 4px 0 0;
   font-weight: bold;
   font-size: 1rem;
 }
@@ -65,25 +65,25 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background-color: #f9f9f9;
+  background-color: #f8f5ef;
 }
 
 .user {
   align-self: flex-end;
-  background: #1565c0;
+  background: #8a6c38;
   color: white;
   padding: 10px 15px;
-  border-radius: 20px 0 20px 20px;
+  border-radius: 4px 0 4px 4px;
   max-width: 75%;
   font-size: 0.9rem;
 }
 
 .ai {
   align-self: flex-start;
-  background: #eee;
-  color: #333;
+  background: #e6dfd3;
+  color: #5b554c;
   padding: 10px 15px;
-  border-radius: 0 20px 20px 20px;
+  border-radius: 0 4px 4px 4px;
   max-width: 75%;
   font-size: 0.9rem;
 }
@@ -91,7 +91,7 @@
   display: flex; /*מציב את ה-input והכפתור בשורה אחת*/
   padding: 13px; /* ריווח פנימי מכל הצדדים */
   background: white; /* צבע רקע לבן לאיזור של ההקלדה והכפתור */
-  border-top: 1px solid #eee; /* קו הפרדה אפור דק בחלק העליון */
+  border-top: 1px solid #e6dfd3; /* קו הפרדה אפור דק בחלק העליון */
   align-items: center; /* ממרכז אנכית את ה-input והכפתור */
   gap: 5px; /* רווח של 10px בין ה-input לכפתור */
 }
@@ -99,9 +99,9 @@
 .inputArea input {
   flex-grow: 1; /* גורם ל-input לתפוס את כל הרוחב הפנוי */
   padding: 10px 10px; /* ריווח פנימי בטקסט של ה-input (למעלה/למטה 10, ימין/שמאל 16) */
-  border-radius: 30px; /* פינות עגולות ל-input */
-  border: 1px solid #ccc; /* מסגרת אפורה דקה */
-  font-family: inherit; /* ירש את הפונט מהאלמנט האב */
+  border-radius: 4px; /* פינות עגולות ל-input */
+  border: 1px solid #e6dfd3; /* מסגרת אפורה דקה */
+  font-family: var(--sans); /* ירש את הפונט מהאלמנט האב */
   font-size: 0.9rem; /* גודל טקסט בינוני */
   outline: none; /* ביטול מסגרת כחולה בעת פוקוס */
   height: 36px; /* גובה קבוע ל-input */
@@ -111,9 +111,9 @@
 .inputArea button {
   padding: 3px 10px; /* צמצום הריווח מימין ושמאל */
   height: 36px; /* אותו גובה כמו ה-input כדי שייראה אחיד */
-  border-radius: 20px; /* פינות עגולות */
+  border-radius: 4px; /* פינות עגולות */
   border: none; /* אין מסגרת */
-  background: black; /* צבע רקע שחור */
+  background: #1a1814; /* צבע רקע שחור */
   color: white; /* צבע טקסט לבן */
   cursor: pointer; /* מצביע עכבר משתנה ליד */
   font-size: 0.85rem; /* גודל טקסט קטן יחסית */
@@ -122,5 +122,5 @@
 }
 
 .inputArea button:hover {
-  background-color: #333; /* כשהעכבר מעל הכפתור - צבע אפור כהה יותר */
+  background-color: #5b554c; /* כשהעכבר מעל הכפתור - צבע אפור כהה יותר */
 }

@@ -3,17 +3,18 @@
   margin: 0 auto;
   padding: 28px 10px 60px;
   background: #fff;
-  border-radius: 1.7rem;
-  box-shadow: 0 2px 16px #c2d2e622;
+  border-radius: 4px;
+  box-shadow: 0 2px 16px rgba(230, 223, 211, 0.133);
   direction: rtl;
-  font-family: Heebo, Arial, sans-serif;
+  font-family: var(--sans);
 }
 
 h2 {
   font-size: 2rem;
   margin-bottom: 2.4rem;
   text-align: center;
-  font-weight: 600;
+  font-weight: 500;
+  font-family: var(--serif);
 }
 
 .formRow {
@@ -25,17 +26,17 @@ h2 {
 
 
 input, select, textarea {
-  border: 1.5px solid #f2efe5;
-  border-radius: 1.2rem;
+  border: 1.5px solid #e6dfd3;
+  border-radius: 4px;
   padding: 10px 12px;
   font-size: 1rem;
-  background: #fcfbfa;
+  background: #f8f5ef;
   outline: none;
   transition: border-color 0.2s;
 }
 input:focus, select:focus, textarea:focus {
-  border-color: #1a89ff;
-  background: #eaf6ff;
+  border-color: #8a6c38;
+  background: #f8f5ef;
 }
 textarea {
   min-height: 60px;
@@ -45,16 +46,16 @@ textarea {
 .saveBtn {
   width: 100%;
   margin-top: 20px;
-  background: linear-gradient(90deg,#14b8a6,#1a89ff);
+  background: linear-gradient(90deg,#8a6c38,#8a6c38);
   color: #fff;
   font-size: 1.2rem;
   font-weight: 600;
   border: none;
-  border-radius: 1.2rem;
+  border-radius: 4px;
   padding: 14px 0;
   cursor: pointer;
   transition: filter 0.15s;
-  box-shadow: 0 2px 12px #8ebbf733;
+  box-shadow: 0 2px 12px rgba(230, 223, 211, 0.2);
 }
 .saveBtn:disabled {
   opacity: 0.65;
@@ -74,7 +75,7 @@ textarea {
 
 .imageItem {
   position: relative;
-  border-radius: 8px;
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -82,9 +83,9 @@ textarea {
   width: 90px;
   height: 90px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1.5px solid #eaeaea;
-  background: #f9fafd;
+  border-radius: 3px;
+  border: 1.5px solid #e6dfd3;
+  background: #f8f5ef;
 }
 
 .deleteImgBtn {
@@ -97,19 +98,19 @@ textarea {
   width: 27px;
   height: 27px;
   cursor: pointer;
-  box-shadow: 0 1px 8px #1a233a22;
+  box-shadow: 0 1px 8px rgba(26, 24, 20, 0.133);
   font-size: 1.15rem;
   transition: background 0.15s;
 }
 .deleteImgBtn:hover {
-  background: #fff2f2;
+  background: #f8ecec;
 }
 
 @media (max-width: 600px) {
   .detailsPage {
     padding: 10px 2vw 45px;
-    border-radius: 1.1rem;
-    box-shadow: 0 2px 10px #c2d2e622;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(230, 223, 211, 0.133);
   }
   .imagesGrid img {
     width: 70px;
@@ -122,16 +123,16 @@ textarea {
   display: inline-flex;
   align-items: center;
   font-weight: 600;
-  background: #f8fafc;
-  border: 1px solid #e5eaf2;
+  background: #f8f5ef;
+  border: 1px solid #e6dfd3;
   padding: 6px 18px;
-  border-radius: 30px;
+  border-radius: 4px;
   cursor: pointer;
   margin-bottom: 12px;
   transition: background 0.16s;
 }
 .addImgLabel:hover {
-  background: #eaf6ff;
+  background: #f8f5ef;
 }
 .modalBox {
   width: min(550px, 95vw);
@@ -139,7 +140,7 @@ textarea {
   max-height: 95vh;
   padding: 1.7rem 1.5rem 1.5rem 1.5rem;
   overflow: auto; /* חשוב! */
-  border-radius: 1.7rem;
+  border-radius: 4px;
     max-width: 540px;
   width: 95vw;
   max-height: 80vh;
@@ -151,17 +152,17 @@ textarea {
   display: block;            /* נדרש בשביל margin auto */
   margin: 12px auto;         /* מרכז אופקית */
 
-  background-color: #000000;
+  background-color: #1a1814;
   color: white;
   padding: 2px 6px;         /* ריווח פנימי קטן יותר */
   font-size: 1rem;          /* שומר על גודל טקסט רגיל */
   border: none;
-  border-radius: 10px;       /* פחות עיגול */
+  border-radius: 3px;       /* פחות עיגול */
   cursor: pointer;
     width: fit-content;       /* גורם לכפתור להתאים את עצמו לגודל הטקסט בלבד */
 
   transition: background-color 0.3s;
 }
 .backBtn:hover {
-  background-color: #080909;
+  background-color: #1a1814;
 }

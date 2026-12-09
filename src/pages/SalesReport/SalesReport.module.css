@@ -1,35 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap");
-
 /* ========= Theme Vars ========= */
 :root {
-  --primary: #b9a383;
-  --secondary: #928a6c;
-  --accent: #e6e1da;
-  --danger: #ff6b6b;
+  --primary: #a9884f;
+  --secondary: #8c857a;
+  --accent: #e6dfd3;
+  --danger: #e8c9c9;
 
-  --ink: rgb(0, 0, 0);
-  --muted: #8b6a64;
-  --bg: #f5f7fb;
+  --ink: #1a1814;
+  --muted: #8c857a;
+  --bg: #f8f5ef;
   --card: #ffffff;
-  --border: #e8eef5;
+  --border: #e6dfd3;
 
-  --ring: 0 0 0 3px rgba(26, 137, 255, 0.15);
-  --radius: 16px;
-  --radius-lg: 20px;
-  --shadow: 0 12px 30px rgba(26, 35, 58, 0.12);
-  --shadow-soft: 0 10px 20px rgba(26, 35, 58, 0.08);
+  --ring: 0 0 0 3px rgba(138, 108, 56, 0.15);
+  --radius: 4px;
+  --radius-lg: 4px;
+  --shadow: 0 12px 30px rgba(26, 24, 20, 0.12);
+  --shadow-soft: 0 10px 20px rgba(26, 24, 20, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #000000;
-    --muted: #000000;
-    --bg: #0449d1;
+    --ink: #1a1814;
+    --muted: #1a1814;
+    --bg: #8a6c38;
     --card: #ffffff;
-    --border: #4e4e4e;
-    --shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
-    --shadow-soft: 0 10px 20px rgba(2, 6, 23, 0.35);
-    --ring: 0 0 0 3px rgba(20, 184, 166, 0.25);
+    --border: #5b554c;
+    --shadow: 0 12px 30px rgba(26, 24, 20, 0.5);
+    --shadow-soft: 0 10px 20px rgba(26, 24, 20, 0.35);
+    --ring: 0 0 0 3px rgba(138, 108, 56, 0.25);
   }
 }
 
@@ -40,19 +38,19 @@
 /* ========= Page Shell ========= */
 .sellerStatsContainer {
   direction: rtl;
-  font-family: "Heebo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: var(--sans);
   padding: 7rem;
   max-width: 1300px;
   margin: auto;
   width: min(1300px, 100%);
 
-  border-radius: 24px;
+  border-radius: 4px;
 }
 
 /* כותרת */
 .sellerStatsTitle {
   font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem);
-  font-weight: 800;
+  font-weight: 500;
   text-align: center;
   margin-bottom: 1.5rem;
   color: var(--ink);
@@ -61,6 +59,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  font-family: var(--serif);
 }
 
 /* ========= Filters Bar ========= */
@@ -98,7 +97,7 @@
 .sellerStatsFiltersRow select {
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 3px;
   background: #fbfdff;
   color: var(--ink);
   outline: none;
@@ -126,7 +125,7 @@
   align-items: center;
   gap: 8px;
   padding: 0.55rem 0.9rem;
-  border-radius: 12px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: linear-gradient(180deg, #ffffff, #f9fbff);
   color: var(--ink);
@@ -163,8 +162,9 @@
 .sellerStatsSectionTitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--ink);
+  font-family: var(--serif);
 }
 
 /* ========= KPI Grid ========= */
@@ -187,7 +187,7 @@
 }
 .sellerStatsKpiValue {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -229,12 +229,12 @@
 .sellerStatsCard:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
-  box-shadow: 0 14px 40px rgba(26, 35, 58, 0.16);
+  box-shadow: 0 14px 40px rgba(26, 24, 20, 0.16);
 }
 
 .sellerStatsCardTitle {
   margin: 0 0 0.75rem;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--ink);
   letter-spacing: 0.2px;
   font-size: 1.05rem;
@@ -274,7 +274,7 @@
 .sellerStatsInlineFilters select {
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 3px;
   background: #fbfdff;
   color: var(--ink);
 }
@@ -284,7 +284,7 @@
 
 .sellerStatsConv {
   margin-top: 0.6rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
 }
 

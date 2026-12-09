@@ -10,17 +10,15 @@
    - media query                        → התאמות מובייל
    ============================================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap");
-
 /* ===== מבנה עמוד כללי ===== */
 .page {
   direction: rtl;
   /* היה: background: linear-gradient(to bottom, #fffefb, #ffffff); */
-  background: linear-gradient(145deg, #f0efee, #ffffff); /* CHANGED: אותו רקע כמו ב-hero */
+  background: linear-gradient(145deg, #e6dfd3, #ffffff); /* CHANGED: אותו רקע כמו ב-hero */
   /* אופציונלי: שומר על הרקע קבוע בזמן גלילה */
   background-attachment: fixed; /* OPTIONAL */
-  font-family: "Heebo", sans-serif;
-  color: #0f172a;
+  font-family: var(--sans);
+  color: #1a1814;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -52,11 +50,11 @@
   pointer-events: none;
 }
 .hero::before {
-  width: 300px; height: 300px; background: #9e9b7f;
+  width: 300px; height: 300px; background: #d9c7a3;
   top: -100px; right: -100px;
 }
 .hero::after {
-  width: 420px; height: 420px; background: #9e9b7f;
+  width: 420px; height: 420px; background: #d9c7a3;
   bottom: -160px; left: -160px;
 }
 
@@ -65,35 +63,36 @@
   background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(10px);
   padding: 36px;
-  border-radius: 22px;
-  box-shadow: 0 12px 40px rgba(16, 24, 40, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(26, 24, 20, 0.12);
   position: relative;
   z-index: 1;
 }
-.heroText h1 { font-size: 2.4rem; margin: 0 0 10px; line-height: 1.25; }
-.subText { font-size: 1.05rem; color: #56637a; margin: 0 0 18px; }
+.heroText h1 { font-size: 2.4rem; margin: 0 0 10px; line-height: 1.25;
+  font-family: var(--serif); }
+.subText { font-size: 1.05rem; color: #5b554c; margin: 0 0 18px; }
 
 /* ===== בחירת פילטר (Dropdown של "נרשמתי"/"זכיתי") ===== */
 .filterBar { position: relative; display: inline-block; z-index: 5; }
 
 .filterTrigger {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 16px; border-radius: 14px;
-  color: #0f172a; border: 1px solid #e2e8f0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-  box-shadow: 0 6px 18px rgba(2, 32, 71, 0.08);
+  padding: 12px 16px; border-radius: 4px;
+  color: #1a1814; border: 1px solid #e6dfd3;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f5ef 100%);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.08);
   cursor: pointer; font-weight: 600;
   transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .filterTrigger:hover {
   transform: translateY(-1px);
-  border-color: #bcd7ff;
-  box-shadow: 0 10px 26px rgba(2, 32, 71, 0.12);
+  border-color: #e6dfd3;
+  box-shadow: 0 10px 26px rgba(26, 24, 20, 0.12);
 }
 .filterTrigger:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(26, 137, 255, 0.2);
-  border-color: #1a89ff;
+  box-shadow: 0 0 0 4px rgba(138, 108, 56, 0.2);
+  border-color: #8a6c38;
 }
 .chevron { transition: transform .2s ease; }
 .filterTrigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
@@ -106,22 +105,22 @@
   min-width: 280px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 20px 50px rgba(2, 32, 71, 0.15);
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(26, 24, 20, 0.15);
   padding: 8px;
   display: grid; gap: 6px; z-index: 20;
 }
 .filterOption {
   width: 100%; text-align: start;
-  padding: 10px 12px; border-radius: 10px; border: 1px solid transparent;
-  background: #fff; color: #0f172a; cursor: pointer;
+  padding: 10px 12px; border-radius: 3px; border: 1px solid transparent;
+  background: #fff; color: #1a1814; cursor: pointer;
   transition: background .2s ease, border-color .2s ease, transform .06s ease;
   opacity: 0; transform: translateY(-6px) scale(0.98);
   animation: popIn .22s ease forwards; animation-delay: calc(var(--i, 0) * 60ms);
 }
-.filterOption:hover { background: #f2f7ff; border-color: #cfe4ff; transform: translateY(-1px); }
-.activeOption { background: #e8f2ff; border-color: #bcd7ff; }
+.filterOption:hover { background: #f8f5ef; border-color: #e6dfd3; transform: translateY(-1px); }
+.activeOption { background: #f8f5ef; border-color: #e6dfd3; }
 
 @keyframes popIn { to { opacity: 1; transform: none; } }
 
@@ -132,10 +131,10 @@
 .searchInput {
   width: min(520px, 92vw);
   padding: 12px 14px; font-size: 16px;
-  border: 1px solid #e2e8f0; border-radius: 12px; outline: none;
+  border: 1px solid #e6dfd3; border-radius: 4px; outline: none;
   transition: box-shadow .2s ease, border-color .2s ease;
 }
-.searchInput:focus { box-shadow: 0 0 0 4px rgba(156,156,156,0.12); }
+.searchInput:focus { box-shadow: 0 0 0 4px rgba(140, 133, 122, 0.12); }
 
 /* ===== רשת הכרטיסים (הוגדל min רוחב עמודה כדי להגדיל כרטיסים) ===== */
 .grid {
@@ -155,23 +154,23 @@
 
 .empty {
   background: #ffffff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 12px;
+  border: 1px dashed #e6dfd3;
+  border-radius: 4px;
   padding: 22px;
   text-align: center;
-  color: #64748b;
+  color: #8c857a;
   margin-top: 12px;
 }
 
 /* ===== כרטיס מוצר יחיד (הוגדל וקובע גובה אחיד) ===== */
 .card {
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   width: 100%;
   display: flex; flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0,0,0,.04);
+  box-shadow: 0 6px 20px rgba(26, 24, 20, 0.04);
 
   /* חדש: גובה אחיד לכל הכרטיסים */
   height: 380px;
@@ -199,14 +198,14 @@
   object-fit: contain;        /* היה cover – עכשיו לא חותך את התמונה */
   object-position: center;    /* מרכז את התמונה בתוך המסגרת */
   background: #fff;           /* “פסים” לבנים סביב התמונה במקרה של יחסי-צד שונים */
-  border: 1px solid #e5e7eb;  /* אופציונלי: מסגרת עדינה כשהרקע לבן */
-  border-radius: 12px;
+  border: 1px solid #e6dfd3;  /* אופציונלי: מסגרת עדינה כשהרקע לבן */
+  border-radius: 4px;
 }
 
 /* פלייסהולדר "אין תמונה" בגודל זהה לתמונה */
 .noImg {
-  width: 140px; height: 140px; border-radius: 12px;
-  display: grid; place-items: center; background:#f1f5f9; color:#94a3b8; font-size: .9rem;
+  width: 140px; height: 140px; border-radius: 4px;
+  display: grid; place-items: center; background:#f8f5ef; color:#e6dfd3; font-size: .9rem;
 }
 
 /* כותרת + תג סטטוס */
@@ -239,7 +238,7 @@
 .cardBody { padding: 20px 15px 0; flex: 1; }
 
 .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: .95rem; }
-.label { color:#64748b; }
+.label { color:#8c857a; }
 
 /* תגיות הסטטוס */
 /* תגיות הסטטוס – טקסט ממורכז גם כשנשבר לשתי שורות */
@@ -254,16 +253,16 @@
 
   /* שאר העיצוב שהיה לך */
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: .85rem;
   font-weight: 600;
   display: inline-block; /* מבטיח נשאר inline-block אחרי ההעתקה */
 }
 
-.toneGreen { background: #f1fef8; color: #047857; }
-.toneAmber { background: #faf9f3; color: #9f4e0f; }
-.toneBlue  { background: #f5f9ff; color: #173997; }
-.toneGray  { background: #f3f4f6; color: #374151; }
+.toneGreen { background: #eef3ec; color: #3f6b4a; box-shadow: inset 0 0 0 1px #cddccf; }
+.toneAmber { background: #f6ecd9; color: #8a5a1c; box-shadow: inset 0 0 0 1px #e6cfa5; }
+.toneBlue  { background: #f3ecdf; color: #8a6c38; box-shadow: inset 0 0 0 1px #e9dcc3; }
+.toneGray  { background: #f1efea; color: #5b554c; box-shadow: inset 0 0 0 1px #e6dfd3; }
 
 /* הפוטר תמיד בתחתית הכרטיס – יוצר אחידות גובה */
 .cardFooter {
@@ -271,7 +270,7 @@
   display: flex;
   gap: 10px;
   padding: 12px 16px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e6dfd3;
 
   /* שינוי כאן — מיישר את הכפתורים למרכז */
   justify-content: center;
@@ -281,21 +280,22 @@
 
 /* כפתורים */
 .viewButton {
-  background: #0f172a; color: #fff; padding: 10px 16px;
-  border-radius: 999px; font-size: .9rem; border: none; cursor: pointer; transition: .2s ease;
+  background: #1a1814; color: #fff; padding: 10px 16px;
+  border-radius: 2px; font-size: .9rem; border: none; cursor: pointer; transition: .2s ease;
 }
-.viewButton:hover { background: #1f2937; }
+.viewButton:hover { background: #1a1814; }
 
 .primaryBtn {
-  background: #10b981; color: #fff; padding: 10px 16px;
-  border-radius: 999px; font-size: .9rem; border: none; cursor: pointer; transition: .2s ease;
+  background: #3f6b4a; color: #fff; padding: 10px 16px;
+  border-radius: 2px; font-size: .9rem; border: none; cursor: pointer; transition: .2s ease;
 }
 .primaryBtn:hover { filter: brightness(0.95); }
 
 /* ===== מובייל – מצמצם בחזרה כדי להתאים לרוחב מסך קטן ===== */
 @media (max-width: 600px) {
   .heroText { padding: 24px; }
-  .heroText h1 { font-size: 1.9rem; }
+  .heroText h1 { font-size: 1.9rem;
+  font-family: var(--serif); }
   .searchInput { min-width: 0; width: 100%; }
   .filterMenu {
     inset-inline-start: 50%;

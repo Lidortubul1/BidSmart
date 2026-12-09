@@ -1,10 +1,10 @@
 .card {
-  --accent: #2563eb; /* כחול אדמין */
+  --accent: #8a6c38; /* כחול אדמין */
   background: #fff;
-  border: 1px solid #eaeaea;
-  border-radius: 14px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   padding: 14px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+  box-shadow: 0 6px 18px rgba(26, 24, 20, 0.04);
   position: relative;
   overflow: hidden;
 }
@@ -17,8 +17,8 @@
   width: 4px;
   background: var(--accent);
 }
-.cardGeneral { --accent: #2563eb; }
-.cardReport  { --accent: #ea580c; } /* כתום לדיווחים */
+.cardGeneral { --accent: #8a6c38; }
+.cardReport  { --accent: #a9884f; } /* כתום לדיווחים */
 
 .header { margin-bottom: 8px; }
 
@@ -28,7 +28,7 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 6px;
-  border-bottom: 1px dashed #eee;
+  border-bottom: 1px dashed #e6dfd3;
 }
 
 .titleWrap {
@@ -41,7 +41,7 @@
 .subject {
   font-size: 16px;
   font-weight: 700;
-  color: #111;
+  color: #1a1814;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -60,32 +60,32 @@
   gap: 6px;
   height: 26px;
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 12px;
-  border: 1px solid #e6e6e6;
-  background: #f8f8f8;
+  border: 1px solid #e6dfd3;
+  background: #f8f5ef;
 }
-.type { background: #f0f7ff; border-color: #d6e8ff; }
+.type { background: #f8f5ef; border-color: #e6dfd3; }
 
-.statusUnread { background:#fff6f1; border-color:#ffd9c7; }
-.statusProgress { background:#fffbe6; border-color:#ffe9a3; }
-.statusRead { background:#f3fff4; border-color:#cfeecf; }
+.statusUnread { background:#f3ecdf; border-color:#e9dcc3; }
+.statusProgress { background:#f3ecdf; border-color:#e9dcc3; }
+.statusRead { background:#eef3ec; border-color:#eef3ec; }
 .statusDot {
   width: 7px; height: 7px; border-radius: 50%;
   display: inline-block;
-  background: #bbb;
+  background: #e6dfd3;
 }
-.statusUnread .statusDot { background: #ff7a45; }
-.statusProgress .statusDot { background: #f59e0b; }
-.statusRead .statusDot { background: #16a34a; }
+.statusUnread .statusDot { background: #a9884f; }
+.statusProgress .statusDot { background: #a9884f; }
+.statusRead .statusDot { background: #3f6b4a; }
 
 .productChip {
   display: inline-flex;
   align-items: center;
   padding: 0 10px;
   height: 26px;
-  border-radius: 999px;
-  background: #111;
+  border-radius: 2px;
+  background: #1a1814;
   color: #fff;
   text-decoration: none;
   font-size: 12px;
@@ -100,30 +100,30 @@
 }
 
 .meta {
-  color: #666;
+  color: #5b554c;
   font-size: 12px;
 }
-.dot { margin: 0 6px; color: #bbb; }
+.dot { margin: 0 6px; color: #e6dfd3; }
 
 .statusRow {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.label { font-size: 13px; color:#333; }
+.label { font-size: 13px; color:#5b554c; }
 
 .select {
   height: 34px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
+  border-radius: 3px;
+  border: 1px solid #e6dfd3;
   padding: 0 10px;
   background: #fff;
 }
 .toggleBtn, .sendBtn {
-  background: #111;
+  background: #1a1814;
   color: #fff;
   border: none;
-  border-radius: 24px;
+  border-radius: 4px;
   padding: 9px 14px;
   cursor: pointer;
   font-weight: 600;
@@ -133,19 +133,19 @@
 .threadWrap { margin-top: 12px; }
 
 .loading, .empty {
-  color:#666; font-size: 13px; padding: 10px 0;
+  color:#5b554c; font-size: 13px; padding: 10px 0;
 }
 
 .thread {
   max-height: 340px;
   overflow: auto;
   padding: 10px 8px;
-  background: linear-gradient(#fbfbfb, #f7f7f7);
-  border: 1px solid #eee;
-  border-radius: 12px;
+  background: linear-gradient(#f8f5ef, #f8f5ef);
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
 }
 .sendBtn.danger{
-  background:#292929;
+  background:#1a1814;
 }
 .sendBtn.danger:hover{ opacity:.92; }
 
@@ -162,19 +162,19 @@
 .msgAvatar {
   width: 28px; height: 28px;
   border-radius: 50%;
-  background: #e8eefc;
-  color: #1f45b8;
+  background: #f8f5ef;
+  color: #8a6c38;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  box-shadow: 0 1px 2px rgba(26, 24, 20, 0.05);
   flex: 0 0 28px;
 }
 .msgUser .msgAvatar {
-  background: #f0f0f0;
-  color: #333;
+  background: #f8f5ef;
+  color: #5b554c;
 }
 
 .msgBodyWrap {
@@ -189,23 +189,23 @@
   justify-content: space-between;
   gap: 12px;
 }
-.msgSender { font-size: 12px; color:#333; font-weight: 600; }
-.msgTime { font-size: 11px; color:#777; }
+.msgSender { font-size: 12px; color:#5b554c; font-weight: 600; }
+.msgTime { font-size: 11px; color:#8c857a; }
 
 .msgBubble {
   background: #fff;
-  border: 1px solid #eee;
+  border: 1px solid #e6dfd3;
   padding: 10px 12px;
-  border-radius: 14px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(26, 24, 20, 0.04);
 }
-.msgSystem .msgBubble { background:#eef6ff; border-color:#d7e9ff; }
-.msgUser .msgBubble   { background:#f4f4f4; border-color:#e8e8e8; }
+.msgSystem .msgBubble { background:#f8f5ef; border-color:#e6dfd3; }
+.msgUser .msgBubble   { background:#f8f5ef; border-color:#e6dfd3; }
 
 .msgBody {
   white-space: pre-wrap;
   font-size: 14px;
-  color:#111;
+  color:#1a1814;
 }
 
 /* קומפוזר */
@@ -224,8 +224,8 @@
 }
 .textarea {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid #ddd;
+  border-radius: 4px;
+  border: 1px solid #e6dfd3;
   padding: 10px 12px;
   font: inherit;
   background: #fff;
@@ -234,8 +234,8 @@
 }
 .textarea:focus {
   outline: none;
-  border-color: #c7d2fe;
-  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+  border-color: #e6dfd3;
+  box-shadow: 0 0 0 3px rgba(230, 223, 211, 0.15);
 }
 
 .replyActions {
@@ -245,15 +245,15 @@
   gap: 6px;
 }
 
-.sending { color:#666; font-size: 12px; }
-.mailNote { color:#0a7c2f; font-size: 12px; }
-.error { color: #c80000; margin-top: 8px; font-size: 13px; }
+.sending { color:#5b554c; font-size: 12px; }
+.mailNote { color:#3f6b4a; font-size: 12px; }
+.error { color: #9b2c2c; margin-top: 8px; font-size: 13px; }
 /* הערת מנהל פנימית (לא נשלחת) */
 .msgInternal .msgBubble {
-  background: #f5f3ff;            /* סגלגל עדין */
-  border: 1px dashed #c7bfff;
+  background: #f8f5ef;            /* סגלגל עדין */
+  border: 1px dashed #e6dfd3;
 }
 .msgInternal .msgAvatar {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: #f8f5ef;
+  color: #8a6c38;
 }

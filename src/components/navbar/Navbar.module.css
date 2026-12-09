@@ -1,12 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&display=swap');
+/* סרגל עליון – יוקרתי ונקי: רקע שמנת שקוף-למחצה, קו זהב דק, קישורים עם קו תחתון זהב */
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #EAE7DC; /* רקע לבן-אפור כמו hero */
-  backdrop-filter: blur(6px); /* טשטוש רקע */
-  padding: 0 24px;
+  background: rgba(248, 245, 239, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0 4%;
   position: fixed;
   top: 0;
   left: 0;
@@ -14,59 +15,61 @@
   width: 100%;
   box-sizing: border-box;
   z-index: 1000;
-
-  /* גדול יותר */
-  height: 134px; /* היה 90px */
-  border-bottom: 1px solid #e0e0e0;
+  height: 96px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
 }
 
-/* עוטף לוגו + ברכה (אנכי) */
+/* קו זהב דק בתחתית הסרגל */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* לוגו + ברכה */
 .brand {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* RTL: מתחיל מצד ימין */
+  align-items: flex-start;
   justify-content: center;
   height: 100%;
+  gap: 4px;
 }
 
-.brandLink { 
-  display: inline-flex; 
-  align-items: center; 
+.brandLink {
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
-  position: relative;
-}
-
-/* קו מפריד דק מתחת ללוגו */
-brandLink::after {
-  content: "";
- 
-  width: 100%;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 4px, transparent 4px 8px);
-  margin-top: 1px;   /* מרווח קטן בין הלוגו לקו */
-  border-radius: 1px;
 }
 
 .logo {
-  height: 68px;    /* היה 60px – מאריך מעט כי ה-navbar גבוה יותר */
+  height: 56px;
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
-/* טקסט הברכה שמתחת ללוגו */
+.logo:hover {
+  opacity: 0.75;
+}
+
 .greeting {
-  font-family: 'Rubik', 'Heebo', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-  font-weight: 10;
-  font-size: 1rem;
-  line-height: 1.1;
-  color: #0f172a;
-  letter-spacing: 0.1px;
-  margin-inline-start: 2px;
-  padding-top: 4px; /* ריווח קטן מעל הטקסט */
-  border-top: 1px solid black; /* 👈 הקו השחור */
-  width: 100%; /* שיהיה ברוחב מלא מתחת ללוגו */
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  padding-top: 4px;
+  border-top: 1px solid var(--gold);
+  width: 100%;
 }
 
-
+/* (נשאר לתאימות – חיפוש בסרגל אם יחזור) */
 .centerSearch {
   flex: 1;
   display: flex;
@@ -91,29 +94,29 @@ brandLink::after {
 
 .searchInput {
   width: 100%;
-  height: 40px; /* מתאים לגובה הכפתור */
-  padding: 0 15px 0 40px; /* שמור מקום בצד שמאל לאייקון */
-  border-radius: 20px;
-  border: 1px solid #ccc;
+  height: 40px;
+  padding: 0 15px 0 40px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
   font-size: 1rem;
-  transition: box-shadow 0.3s;
   direction: rtl;
 }
 
 .searchInput:focus {
   outline: none;
-  box-shadow: 0 0 5px #98a5b2;
+  border-color: var(--gold);
 }
 
 .searchIcon:hover {
-  color: #9ea7b1;
+  color: var(--gold);
 }
 
+/* קישורים */
 .navLinks {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   height: 100%;
@@ -126,30 +129,66 @@ brandLink::after {
 }
 
 .navLinks li a {
+  position: relative;
   text-decoration: none;
-  color: #000;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 20px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding: 8px 14px;
+  transition: color 0.2s ease;
+}
+
+/* קו זהב שנפתח מהמרכז במעבר עכבר */
+.navLinks li a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
 }
 
 .navLinks li a:hover {
-  background-color: #f0f0f0;
-  color: #000;
+  color: var(--gold-dark);
 }
 
+.navLinks li a:hover::after {
+  transform: scaleX(1);
+}
+
+/* כפתור התנתקות – מסגרת דקה */
 .logoutButton {
-  background-color: #000;
-  color: white;
-  padding: 8px 16px;
-  border: none;
-  border-radius: 20px;
-  font-size: 0.95rem;
+  margin-inline-start: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .logoutButton:hover {
-  background-color: #333;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 16px;
+  }
+  .navLinks {
+    gap: 0;
+  }
+  .navLinks li a {
+    padding: 8px 8px;
+    font-size: 0.88rem;
+  }
 }

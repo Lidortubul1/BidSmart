@@ -5,16 +5,16 @@
 
 /* משתני צבעים בסיסיים (גלובליים) לאחידות מותג */
 :root {
-  --bg:            #f6f7fb;     /* רקע כללי של העמוד */
+  --bg:            #f8f5ef;     /* רקע כללי של העמוד */
   --card:          #ffffff;     /* רקע כרטיס/טופס */
-  --text:          #0f172a;     /* צבע טקסט ראשי */
-  --muted:         #64748b;     /* טקסט משני/עזר */
-  --line:          #e2e8f0;     /* גבולות/מסגרות */
-  --primary:       #202020;     /* צבע ראשי לפעולות */
-  --primary-600:   #796f53;     /* מצב ריחוף/פוקוס */
-  --danger:        #e11d48;     /* פעולת מחיקה */
-  --success:       #10b981;     /* הצלחה */
-  --shadow:        0 10px 30px rgba(2, 6, 23, .06); /* צל עדין */
+  --text:          #1a1814;     /* צבע טקסט ראשי */
+  --muted:         #8c857a;     /* טקסט משני/עזר */
+  --line:          #e6dfd3;     /* גבולות/מסגרות */
+  --primary:       #1a1814;     /* צבע ראשי לפעולות */
+  --primary-600:   #a9884f;     /* מצב ריחוף/פוקוס */
+  --danger:        #9b2c2c;     /* פעולת מחיקה */
+  --success:       #3f6b4a;     /* הצלחה */
+  --shadow:        0 10px 30px rgba(26, 24, 20, 0.06); /* צל עדין */
 }
 
 /* ─────────────────────────────
@@ -29,7 +29,7 @@
   background: var(--card);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 4px;
   box-shadow: var(--shadow);
 }
 
@@ -42,10 +42,10 @@
 
 /* מידע/הודעה קצרה (למשל “נשמר בהצלחה”) */
 .notice {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-  border-radius: 12px;
+  background: #eef3ec;
+  color: #3f6b4a;
+  border: 1px solid #cddccf;
+  border-radius: 4px;
   padding: 10px 12px;
   margin: 10px 0 18px;
 }
@@ -72,7 +72,7 @@
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
   background: #fff;
   color: var(--text);
   outline: none;
@@ -82,7 +82,7 @@
 /* הדגשת פוקוס לשדות */
 .formRow :is(input, select, textarea):focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(26, 137, 255, .15);
+  box-shadow: 0 0 0 3px rgba(138, 108, 56, 0.15);
 }
 
 /* אזור טקסט */
@@ -105,9 +105,9 @@
 .segmented {
   display: inline-flex;
   background: #ffffff;
-  color: #0f172a;
+  color: #1a1814;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 3px;
   padding: 4px;
   gap: 6px;
 }
@@ -118,21 +118,21 @@
   border: 0;
   background: transparent;
   padding: 8px 12px;
-  border-radius: 10px;
-  color: rgb(4, 4, 4);
+  border-radius: 3px;
+  color: #1a1814;
   cursor: pointer;
   transition: background .15s ease, color .15s ease, transform .05s ease;
 }
 
 /* מצב ריחוף קל */
 .segmented button:hover {
-  background: #fbf3f3;
-  color: #000000 ;
+  background: #f8ecec;
+  color: #1a1814 ;
 }
 
 /* מצב פעיל (className="on") */
 .on {
-  background: black !important;
+  background: #1a1814 !important;
   color: #fcfcfc !important;
 }
 
@@ -149,14 +149,14 @@
   background: #fffcf8;
   color: var(--primary-600);
   border: 1px dashed #ffffff;
-  border-radius: 12px;
+  border-radius: 4px;
   cursor: pointer;
   transition: background .15s ease, border-color .15s ease;
   user-select: none;
   margin-bottom: 10px;
 }
 .addImgLabel:hover {
-  background: #eff6ff;
+  background: #f8f5ef;
   border-color: var(--primary);
 }
 
@@ -172,7 +172,7 @@
   position: relative;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
   background: #fff;
   overflow: hidden;
   transition: box-shadow .15s ease, transform .05s ease;
@@ -188,14 +188,14 @@
   width: 100%;
   height: 130px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 3px;
 }
 .blockReason {
   margin-top: 6px;
   padding: 10px 12px;
-  border: 1px dashed #f59e0b; /* amber */
-  background: #fffbeb;
-  border-radius: 10px;
+  border: 1px dashed #a9884f; /* amber */
+  background: #f3ecdf;
+  border-radius: 3px;
   direction: rtl;
 }
 
@@ -208,10 +208,10 @@
   width: min-content;
   background: #ffffffee;
   color: var(--danger);
-  border-radius: 10px;
+  border-radius: 3px;
   padding: 6px 10px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(2, 6, 23, .12);
+  box-shadow: 0 2px 10px rgba(26, 24, 20, 0.12);
   transition: background .15s ease, transform .05s ease;
 }
 .deleteImgBtn:hover { background: #fff; transform: scale(1.04); }
@@ -236,10 +236,10 @@
 /* שני הכפתורים – אותו מראה ואותו רוחב בתוך התא */
 .primaryBtn {
   appearance: none;
-  background: black;
+  background: #1a1814;
   color: #fff;
-  border: black;
-  border-radius: 30px;
+  border: #1a1814;
+  border-radius: 4px;
   height: 44px;
   width: 300px;            /* חשוב: שניהם ימלאו את התא באותה צורה */
   padding: 0 16px;
@@ -254,7 +254,7 @@
 .primaryBtn:hover,
 .primaryBtn:focus-visible {
   background: var(--primary-600);
-  box-shadow: 0 6px 20px rgba(26,137,255,.25);
+  box-shadow: 0 6px 20px rgba(138, 108, 56, 0.25);
 }
 .primaryBtn:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; }
 
@@ -273,12 +273,12 @@
   background: #fff;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 10px 16px;
   cursor: pointer;
   transition: background .15s ease, border-color .15s ease;
 }
-.secondaryBtn:hover { background: #f8fafc; border-color: #cbd5e1; }
+.secondaryBtn:hover { background: #f8f5ef; border-color: #e6dfd3; }
 
 /* ─────────────────────────────
    רספונסיביות – מסכים צרים

@@ -7,8 +7,8 @@
   margin: 0 auto;
   padding: 8px 12px 24px;
   background:
-    radial-gradient(1200px 400px at 100% -50%, #f7fbff 20%, transparent 60%) no-repeat,
-    radial-gradient(900px 300px at -10% -40%, #fff8f0 15%, transparent 55%) no-repeat;
+    radial-gradient(1200px 400px at 100% -50%, #f8f5ef 20%, transparent 60%) no-repeat,
+    radial-gradient(900px 300px at -10% -40%, #f3ecdf 15%, transparent 55%) no-repeat;
   box-sizing: border-box;
   /* מונע גלילה אופקית במקרה של rounding/שבירת עמודות */
   overflow-x: clip; /* fallback: hidden אם צריך */
@@ -23,11 +23,11 @@
   grid-template-columns: 1fr;
   gap: 15px;
   padding: 12px;
-  border: 1px solid #eaeaea;
-  border-radius: 14px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: saturate(140%) blur(6px);
-  box-shadow: 0 4px 18px rgba(0,0,0,.06);
+  box-shadow: 0 4px 18px rgba(26, 24, 20, 0.06);
   box-sizing: border-box;
   max-width: 80%;
   overflow: hidden; /* שלא "ידחוף" את העמודה */
@@ -43,13 +43,13 @@
 }
 
 .field { display:flex; flex-direction: column; gap:6px; min-width: 0; }
-.label { font-size: 12px; color:#68707a; font-weight: 600; letter-spacing: .2px; }
+.label { font-size: 12px; color:#5b554c; font-weight: 600; letter-spacing: .2px; }
 
 .select,
 .search {
   height: 40px;
-  border: 1px solid #dde2e8;
-  border-radius: 12px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   padding: 0 12px;
   font: inherit;
   background: #fff;
@@ -62,8 +62,8 @@
 .select:focus,
 .search:focus {
   outline: none;
-  border-color: #7ea6ff;
-  box-shadow: 0 0 0 3px rgba(126,166,255,.18);
+  border-color: #e6dfd3;
+  box-shadow: 0 0 0 3px rgba(230, 223, 211, 0.18);
   background: #fff;
 }
 
@@ -90,7 +90,7 @@
   width: 100%;
   box-sizing: border-box;
   margin: 0 0 16px;
-  border-radius: 18px;
+  border-radius: 4px;
   transition: transform .18s ease, filter .2s ease, box-shadow .2s ease;
 
   /* לא לשבור כרטיס בתוך עמודה */
@@ -102,7 +102,7 @@
 
 .cardWrap:hover {
   transform: translateY(-2px);
-  filter: drop-shadow(0 12px 18px rgba(0,0,0,.06));
+  filter: drop-shadow(0 12px 18px rgba(26, 24, 20, 0.06));
 }
 
 /* מצבי מידע */
@@ -113,15 +113,15 @@
   gap: 10px;
   min-height: 120px;
   padding: 18px;
-  border: 1px solid #eee;
-  border-radius: 14px;
+  border: 1px solid #e6dfd3;
+  border-radius: 4px;
   background:#fff;
-  color:#5a6270;
+  color:#5b554c;
   font-size: 14px;
   box-sizing: border-box;
 }
 
-.error { color:#c62828; border-color:#ffcdd2; background:#fff5f5; }
+.error { color:#9b2c2c; border-color:#f8ecec; background:#f8ecec; }
 
 /* כיתוב איקוני קטן */
 .loading::before { content: "⏳"; }
