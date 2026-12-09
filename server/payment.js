@@ -9,7 +9,7 @@
 const express = require("express");
 const router = express.Router();
 const db = require("./database");
-const fetch = require("node-fetch");
+//const fetch = require("node-fetch");
 
 const PAYPAL_CLIENT_ID =
   "AUGOdRg5iDwlaef7CMTTSFXiSZQSvMVkNxH0ip7GL1KlBXJYgT1c4pOiCxTG0GwTrOXLTtLVIAEAKRTa"; // החלף בפרטים שלך
